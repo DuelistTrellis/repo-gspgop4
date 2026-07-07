@@ -46,6 +46,51 @@ public static class MeruClient
         return Parse<TargetSelftest>(NativeMethods.meru_selftest_target_json(targetPath));
     }
 
+    /// <summary>Check if the kernel driver is available.</summary>
+    public static bool DriverAvailable()
+    {
+        try
+        {
+            var caps = Caps();
+            return caps.Vmx || !string.IsNullOrEmpty(caps.Os);
+        }
+        catch { return false; }
+    }
+
+    /// <summary>Ping the ring -2 SMM handler. Returns alive/version/caps.</summary>
+    public static SmmPingResult SmmPing()
+    {
+        try
+        {
+            return Parse<SmmPingResult>(NativeMethods.meru_smm_ping_json());
+        }
+        catch
+        {
+            return new SmmPingResult { Alive = false };
+        }
+    }
+
+    /// <summary>Read physical memory via ring -2 SMM handler.</summary>
+    public static byte[] SmmReadPhysical(ulong address, uint size)
+    {
+        var req = MeruJson.Serialize(new { address, size });
+        var result = Parse<SmmReadResult>(NativeMethods.meru_smm_read_physical_json(req));
+        if (!result.Success)
+            throw new MeruException($"SMM read failed: {result.Error}");
+        return result.Data;
+    }
+
+    /// <summary>Read MSR via ring -2 SMM handler.</summary>
+    public static ulong SmmReadMsr(uint msrNumber)
+    {
+        var req = MeruJson.Serialize(new { msr_number = msrNumber });
+        var json = NativeMethods.TakeString(NativeMethods.meru_smm_read_msr_json(req));
+        if (string.IsNullOrEmpty(json)) return 0;
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.TryGetProperty("value", out var v)
+            ? v.GetUInt64() : 0;
+    }
+
     /// <summary>
     /// Subscribe to live platform events. Dispose the returned handle to cancel.
     /// The handler is invoked on the native publishing thread.

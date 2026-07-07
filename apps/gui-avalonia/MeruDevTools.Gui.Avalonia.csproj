@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Cross-platform GUI (Windows + Linux/Kali) using Avalonia UI.
+       Mirrors the WPF GUI functionality with identical ring control capabilities.
+       Shares the same meru_host C-ABI backend (meru_host.dll / libmeru_host.so). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MeruDevTools.Gui.Avalonia</RootNamespace>
+    <AssemblyName>MeruDevTools.Linux</AssemblyName>
+    <OutputPath>..\..\bin\$(Configuration)\gui-avalonia\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Company>meru-dev-tools</Company>
+    <Product>MeruDevTools</Product>
+    <Description>Cross-platform MeruDevTools GUI (Rings control) for Windows and Linux/Kali.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.7" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.7" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\dotnet\Sandbox\MeruHost.csproj" />
+  </ItemGroup>
+
+  <!-- Stage native host library -->
+  <ItemGroup>
+    <None Include="..\..\target\release\meru_host.dll"
+          Condition="Exists('..\..\target\release\meru_host.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>meru_host.dll</Link>
+    </None>
+    <None Include="..\..\target\release\libmeru_host.so"
+          Condition="Exists('..\..\target\release\libmeru_host.so')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>libmeru_host.so</Link>
+    </None>
+  </ItemGroup>
+
+</Project>

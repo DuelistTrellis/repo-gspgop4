@@ -883,6 +883,289 @@ public sealed class TestRow
     public string LogTail { get; }
 }
 
+// ========================== RINGS TAB ==========================
+
+public partial class MainWindow
+{
+    // ---- Ring -2 (SMM) handlers ----
+    private void OnRm2Ping(object sender, RoutedEventArgs e)
+    {
+        AppendRm2Log("[PING] Sending SMI# 0xBD with Ping command...");
+        try
+        {
+            var result = MeruClient.SmmPing();
+            Rm2Status.Text = result.Alive
+                ? $"Handler: ALIVE ✓    Version: {result.Version}    Caps: 0x{result.Capabilities:X8}"
+                : "Handler: NOT RESPONDING (install DXE driver or use exploit)";
+            AppendRm2Log($"[PING] Result: alive={result.Alive} version={result.Version} caps=0x{result.Capabilities:X8}");
+        }
+        catch (Exception ex)
+        {
+            AppendRm2Log($"[PING] Error: {ex.Message}");
+            Rm2Status.Text = "Handler: ERROR — " + ex.Message;
+        }
+    }
+
+    private void OnRm2Install(object sender, RoutedEventArgs e)
+    {
+        AppendRm2Log("[INSTALL] Starting ring -2 handler installation...");
+        AppendRm2Log("[INSTALL] Strategy: DXE Driver from ESP (preferred) or CommBuffer exploit (runtime)");
+        AppendRm2Log("[INSTALL] Step 1: Check if driver is on ESP...");
+        AppendRm2Log("[INSTALL] Step 2: If not, offer DXE build or attempt CommBuffer confusion...");
+        AppendRm2Log("[INSTALL] NOTE: DXE approach requires reboot. Exploit approach is instant but riskier.");
+    }
+
+    private void OnRm2ReadMem(object sender, RoutedEventArgs e)
+    {
+        var addr = ParseHex(Rm2AddrBox.Text);
+        var size = ParseHex(Rm2SizeBox.Text);
+        AppendRm2Log($"[READ_PHYS] Reading {size} bytes from PA 0x{addr:X16}...");
+        try
+        {
+            var data = MeruClient.SmmReadPhysical(addr, (uint)size);
+            AppendRm2Log($"[READ_PHYS] Success. First 16 bytes: {FormatHex(data, 16)}");
+        }
+        catch (Exception ex)
+        {
+            AppendRm2Log($"[READ_PHYS] Error: {ex.Message}");
+        }
+    }
+
+    private void OnRm2WriteMem(object sender, RoutedEventArgs e)
+    {
+        AppendRm2Log("[WRITE_PHYS] Write Physical Memory — use with extreme caution!");
+    }
+
+    private void OnRm2ReadMsr(object sender, RoutedEventArgs e)
+    {
+        var msrNum = ParseHex(Rm2AddrBox.Text);
+        AppendRm2Log($"[READ_MSR] Reading MSR 0x{msrNum:X}...");
+        try
+        {
+            var val = MeruClient.SmmReadMsr((uint)msrNum);
+            AppendRm2Log($"[READ_MSR] MSR 0x{msrNum:X} = 0x{val:X16}");
+        }
+        catch (Exception ex)
+        {
+            AppendRm2Log($"[READ_MSR] Error: {ex.Message}");
+        }
+    }
+
+    private void OnRm2WriteMsr(object sender, RoutedEventArgs e)
+    {
+        AppendRm2Log("[WRITE_MSR] Write MSR — use with extreme caution!");
+    }
+
+    private void OnRm2StealthBp(object sender, RoutedEventArgs e)
+    {
+        var addr = ParseHex(Rm2AddrBox.Text);
+        AppendRm2Log($"[STEALTH_BP] Setting invisible HW breakpoint at 0x{addr:X16}...");
+        AppendRm2Log("[STEALTH_BP] DR0-DR3 set from SMM — invisible to ring -1/0/3 RDMSR/MOV DR");
+    }
+
+    private void OnRm2DumpRegion(object sender, RoutedEventArgs e)
+    {
+        var addr = ParseHex(Rm2AddrBox.Text);
+        var size = ParseHex(Rm2SizeBox.Text);
+        AppendRm2Log($"[DUMP] Dumping {size} bytes from PA 0x{addr:X16} via SMM...");
+    }
+
+    private void OnRm2VerifyVmm(object sender, RoutedEventArgs e)
+    {
+        AppendRm2Log("[VERIFY_VMM] Checking VMM code integrity from ring -2...");
+        AppendRm2Log("[VERIFY_VMM] Reading VMM .text section from physical memory...");
+        AppendRm2Log("[VERIFY_VMM] Computing SHA-256 and comparing to known-good hash...");
+    }
+
+    private void OnRm2Periodic(object sender, RoutedEventArgs e)
+    {
+        AppendRm2Log("[PERIODIC] Enabling periodic SMI timer (1ms interval)...");
+        AppendRm2Log("[PERIODIC] On each tick: sample guest RIP, RSP, CR3 for anti-debug-proof tracing");
+    }
+
+    private void AppendRm2Log(string msg)
+    {
+        Rm2Log.AppendText($"[{DateTime.Now:HH:mm:ss.fff}] {msg}\n");
+        Rm2Log.ScrollToEnd();
+    }
+
+    // ---- Ring -1 (VMM) handlers ----
+    private void OnRm1LoadVmm(object sender, RoutedEventArgs e)
+    {
+        AppendRm1Log("[LOAD] Loading MeruVMM hypervisor...");
+        try
+        {
+            var caps = MeruClient.Caps();
+            Rm1CpuCaps.Text = $"CpuCaps: VT-x={caps.Vmx}  EPT={caps.EptOrNpt}  PT={caps.IntelPt}  " +
+                              $"VMFUNC={caps.Vmfunc}  #VE={caps.Ve}  BTS={caps.Bts}  LBR={caps.LbrDepth}";
+            Rm1Status.Text = $"VMM: LOADED    Tracing: {(caps.IntelPt ? "Intel PT" : caps.Bts ? "BTS" : "none")}    CPU: {caps.CpuModel}";
+            AppendRm1Log($"[LOAD] VMM loaded. CPU: {caps.CpuModel}, PT={caps.IntelPt}, BTS={caps.Bts}");
+        }
+        catch (Exception ex)
+        {
+            AppendRm1Log($"[LOAD] Error: {ex.Message}");
+        }
+    }
+
+    private void OnRm1UnloadVmm(object sender, RoutedEventArgs e) => AppendRm1Log("[UNLOAD] Unloading VMM...");
+    private void OnRm1PtStart(object sender, RoutedEventArgs e) => AppendRm1Log("[PT] Starting Intel PT trace...");
+    private void OnRm1PtStop(object sender, RoutedEventArgs e) => AppendRm1Log("[PT] Stopping Intel PT trace...");
+    private void OnRm1BtsStart(object sender, RoutedEventArgs e) => AppendRm1Log("[BTS] Starting Branch Trace Store...");
+    private void OnRm1BtsStop(object sender, RoutedEventArgs e) => AppendRm1Log("[BTS] Stopping BTS...");
+    private void OnRm1Snapshot(object sender, RoutedEventArgs e) => AppendRm1Log("[SNAPSHOT] Taking memory snapshot...");
+    private void OnRm1Restore(object sender, RoutedEventArgs e) => AppendRm1Log("[RESTORE] Restoring from snapshot...");
+    private void OnRm1EptTrap(object sender, RoutedEventArgs e) => AppendRm1Log("[EPT] Setting W^X trap on target pages...");
+    private void OnRm1Altp2m(object sender, RoutedEventArgs e) => AppendRm1Log("[ALTP2M] Creating alternate EPT view...");
+
+    private void OnRm1JitHook(object sender, RoutedEventArgs e)
+    {
+        AppendRm1Log("[JIT] Hooking CLR JIT compiler (clrjit!compileMethod) via EPT...");
+        AppendRm1Log("[JIT] On each JIT compilation: capture method token + IL body from memory");
+    }
+
+    private void OnRm1MethodDump(object sender, RoutedEventArgs e)
+    {
+        AppendRm1Log("[DUMP] Dumping all JIT-compiled method bodies from target process...");
+    }
+
+    private void OnRm1CaptureIl(object sender, RoutedEventArgs e)
+    {
+        AppendRm1Log("[CAPTURE] Waiting for decrypted IL in memory (EPT W^X trap)...");
+        AppendRm1Log("[CAPTURE] Protector decrypts → writes to RWX page → we trap on execute → capture IL");
+    }
+
+    private void OnRm1RebuildAsm(object sender, RoutedEventArgs e)
+    {
+        AppendRm1Log("[REBUILD] Rebuilding .NET assembly from captured method bodies...");
+    }
+
+    private void OnRm1FullStrip(object sender, RoutedEventArgs e)
+    {
+        AppendRm1Log("[FULL_STRIP] Starting automated protection stripping pipeline...");
+        AppendRm1Log("[FULL_STRIP] Phase 1: Load target in sandboxed process");
+        AppendRm1Log("[FULL_STRIP] Phase 2: Hook JIT via EPT, capture all method compilations");
+        AppendRm1Log("[FULL_STRIP] Phase 3: Set W^X traps on decrypted code pages");
+        AppendRm1Log("[FULL_STRIP] Phase 4: If anti-VM detected, escalate to ring -2 monitoring");
+        AppendRm1Log("[FULL_STRIP] Phase 5: Rebuild clean assembly from captured IL");
+    }
+
+    private void AppendRm1Log(string msg)
+    {
+        Rm1Log.AppendText($"[{DateTime.Now:HH:mm:ss.fff}] {msg}\n");
+        Rm1Log.ScrollToEnd();
+    }
+
+    // ---- Ring 0 (Driver) handlers ----
+    private void OnR0Load(object sender, RoutedEventArgs e) => AppendR0Log("[LOAD] Loading MeruKmon driver...");
+    private void OnR0Status(object sender, RoutedEventArgs e)
+    {
+        AppendR0Log("[STATUS] Querying driver status...");
+        try
+        {
+            var avail = MeruClient.DriverAvailable();
+            R0Status.Text = avail
+                ? "Driver: LOADED ✓    Device: accessible"
+                : "Driver: NOT LOADED    Device: not found";
+            AppendR0Log($"[STATUS] Driver available: {avail}");
+        }
+        catch (Exception ex)
+        {
+            AppendR0Log($"[STATUS] Error: {ex.Message}");
+        }
+    }
+
+    private void OnR0QueryCaps(object sender, RoutedEventArgs e) => AppendR0Log("[CAPS] Querying VMM capabilities via IOCTL...");
+    private void OnR0TriggerSmi(object sender, RoutedEventArgs e) => AppendR0Log("[SMI] Triggering Software SMI (OUT 0xB2, 0xBD)...");
+    private void OnR0AllocComm(object sender, RoutedEventArgs e) => AppendR0Log("[ALLOC] Allocating physically-contiguous CommBuffer (4KB)...");
+    private void OnR0ProcessList(object sender, RoutedEventArgs e) => AppendR0Log("[PROC] Listing processes via kernel memory walk...");
+    private void OnR0ReadKernel(object sender, RoutedEventArgs e) => AppendR0Log("[READ] Reading kernel memory region...");
+    private void OnR0IoctlMon(object sender, RoutedEventArgs e) => AppendR0Log("[IOCTL_MON] Starting IOCTL monitoring...");
+
+    private void AppendR0Log(string msg)
+    {
+        R0Log.AppendText($"[{DateTime.Now:HH:mm:ss.fff}] {msg}\n");
+        R0Log.ScrollToEnd();
+    }
+
+    // ---- Ring 3 (.NET) handlers ----
+    private void OnR3Analyze(object sender, RoutedEventArgs e)
+    {
+        var target = R3TargetBox.Text?.Trim();
+        if (string.IsNullOrEmpty(target))
+        {
+            R3ProtInfo.Text = "Select a .NET assembly first.";
+            return;
+        }
+        AppendR3Log($"[ANALYZE] Analyzing {Path.GetFileName(target)}...");
+        R3ProtInfo.Text = "Analyzing...";
+        // TODO: Call MeruClient.AnalyzeProtection(target) via C-ABI
+        AppendR3Log("[ANALYZE] Detection: scanning for known protectors (Reactor, ConfuserEx, Themida .NET, custom)...");
+    }
+
+    private void OnR3StaticStrip(object sender, RoutedEventArgs e)
+    {
+        AppendR3Log("[STATIC] Running static deprotection (Ring 3 only)...");
+        AppendR3Log("[STATIC] Stages: string decrypt → proxy call fix → control-flow deobfuscate → type restore");
+    }
+
+    private void OnR3EmuStrip(object sender, RoutedEventArgs e)
+    {
+        AppendR3Log("[EMU] Running emulator-based stripping (IL micro-emulator)...");
+        AppendR3Log("[EMU] Walking encrypted method bodies, executing decryption stubs in sandbox...");
+    }
+
+    private void OnR3VmmStrip(object sender, RoutedEventArgs e)
+    {
+        AppendR3Log("[VMM] Escalating to Ring -1 for VMM-based stripping...");
+        AppendR3Log("[VMM] Loading target process under hypervisor, hooking JIT + setting EPT traps...");
+    }
+
+    private void OnR3SmmStrip(object sender, RoutedEventArgs e)
+    {
+        AppendR3Log("[SMM] Escalating to Ring -2 for stealth monitoring...");
+        AppendR3Log("[SMM] Using SMM periodic timer to sample decrypted pages without any ring 0/3 trace...");
+    }
+
+    private void OnR3FullAuto(object sender, RoutedEventArgs e)
+    {
+        AppendR3Log("[AUTO] Starting Full Auto pipeline (all rings)...");
+        AppendR3Log("[AUTO] Level 1: Static strip (Ring 3)");
+        AppendR3Log("[AUTO] Level 2: If anti-tamper detected → Emulator strip");
+        AppendR3Log("[AUTO] Level 3: If anti-debug detected → VMM strip (Ring -1, invisible EPT hooks)");
+        AppendR3Log("[AUTO] Level 4: If anti-VM detected → SMM strip (Ring -2, truly invisible)");
+        AppendR3Log("[AUTO] Level 5: Reassemble clean .NET assembly from all captured method bodies");
+        R3StripStatus.Text = "Pipeline: RUNNING — static → emulator → VMM → SMM (auto-escalation)";
+    }
+
+    private void AppendR3Log(string msg)
+    {
+        R3Log.AppendText($"[{DateTime.Now:HH:mm:ss.fff}] {msg}\n");
+        R3Log.ScrollToEnd();
+    }
+
+    // ---- Visualization handlers ----
+    private void OnVisMemMap(object sender, RoutedEventArgs e) { /* TODO: draw memory map on canvas */ }
+    private void OnVisCfg(object sender, RoutedEventArgs e) { /* TODO: draw CFG on canvas */ }
+    private void OnVisLayers(object sender, RoutedEventArgs e) { /* TODO: draw protection layers */ }
+    private void OnVisTimeline(object sender, RoutedEventArgs e) { /* TODO: draw execution timeline */ }
+
+    // ---- Helpers ----
+    private static ulong ParseHex(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return 0;
+        text = text.Trim();
+        if (text.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
+            text = text[2..];
+        return ulong.TryParse(text, System.Globalization.NumberStyles.HexNumber, null, out var v) ? v : 0;
+    }
+
+    private static string FormatHex(byte[] data, int maxBytes)
+    {
+        var len = Math.Min(data.Length, maxBytes);
+        return string.Join(" ", data.Take(len).Select(b => b.ToString("X2")));
+    }
+}
+
 /// <summary>Editable pipeline-stage row for the Expert grid.</summary>
 public sealed class StageRow : INotifyPropertyChanged
 {

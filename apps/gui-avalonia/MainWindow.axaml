@@ -1,0 +1,255 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MeruDevTools.Gui.Avalonia.MainWindow"
+        Title="MeruDevTools — Ring Control (Cross-Platform)"
+        Width="1100" Height="750"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="0" RowDefinitions="Auto,*,Auto">
+
+        <!-- Title bar -->
+        <Border Grid.Row="0" Background="#FF2D2D30" Padding="16,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Meru" FontSize="20" FontWeight="Bold" Foreground="#FF569CD6" />
+                <TextBlock Text="DevTools" FontSize="20" FontWeight="Bold" Foreground="#FFCCCCCC" />
+                <TextBlock x:Name="PlatformLabel" Margin="16,4,0,0" Foreground="#FF888888"
+                           VerticalAlignment="Center" Text="cross-platform (Avalonia)" />
+            </StackPanel>
+        </Border>
+
+        <!-- Main content -->
+        <TabControl Grid.Row="1" Margin="8">
+
+            <!-- Ring -2: SMM -->
+            <TabItem Header="Ring −2 (SMM)">
+                <ScrollViewer>
+                    <StackPanel Margin="12" Spacing="8">
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="System Management Mode (Ring −2)" FontWeight="Bold" />
+                                    <TextBlock x:Name="Rm2Status" FontFamily="Consolas" Foreground="#FF569CD6"
+                                               Text="Handler: NOT INSTALLED    Strategy: DXE Driver    SMI#: 0xBD" />
+                                    <TextBlock x:Name="Rm2SmramInfo" Foreground="#FF888888"
+                                               Text="SMRAM: base=unknown  size=unknown  (read IA32_SMRR_PHYSBASE at runtime)" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                    <Button x:Name="Rm2PingBtn" Content="Ping" Click="OnRm2Ping" />
+                                    <Button x:Name="Rm2InstallBtn" Content="Install Handler" Click="OnRm2Install" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Operations" FontWeight="Bold" />
+                                <WrapPanel>
+                                    <Button Content="Read Physical Memory" Click="OnRm2ReadMem" Margin="0,0,4,4" />
+                                    <Button Content="Write Physical Memory" Click="OnRm2WriteMem" Margin="0,0,4,4" />
+                                    <Button Content="Read MSR" Click="OnRm2ReadMsr" Margin="0,0,4,4" />
+                                    <Button Content="Write MSR" Click="OnRm2WriteMsr" Margin="0,0,4,4" />
+                                    <Button Content="Stealth Breakpoint" Click="OnRm2StealthBp" Margin="0,0,4,4" />
+                                    <Button Content="Dump Region" Click="OnRm2DumpRegion" Margin="0,0,4,4" />
+                                    <Button Content="Verify VMM Integrity" Click="OnRm2VerifyVmm" Margin="0,0,4,4" />
+                                    <Button Content="Periodic SMI Monitor" Click="OnRm2Periodic" Margin="0,0,4,4" />
+                                </WrapPanel>
+                                <Grid ColumnDefinitions="Auto,*,Auto,80">
+                                    <TextBlock Grid.Column="0" Text="Address:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBox x:Name="Rm2AddrBox" Grid.Column="1" FontFamily="Consolas" Text="0x0" />
+                                    <TextBlock Grid.Column="2" Text="Size:" VerticalAlignment="Center" Margin="8,0,4,0" />
+                                    <TextBox x:Name="Rm2SizeBox" Grid.Column="3" FontFamily="Consolas" Text="0x1000" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Firmware Vulnerabilities (Dell Inspiron 7577, BIOS v1.17.0)" FontWeight="Bold" />
+                                <TextBlock FontFamily="Consolas" Foreground="#FF888888" TextWrapping="Wrap"
+                                           Text="140 SMM modules, ALL lack CommBuffer validation&#x0a;Top targets: 116E1ACF (score 8/13), A3FF0EF5 (score 8/13), 6D4BAA0B (score 8/13)&#x0a;Attack: CommBuffer confusion → arbitrary SMRAM write → persistent code execution&#x0a;Alternative: DXE driver from ESP (Secure Boot OFF) — no exploit needed, reboot required" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF1B1C1F" CornerRadius="6" Padding="8" MinHeight="200">
+                            <TextBox x:Name="Rm2Log" IsReadOnly="True" AcceptsReturn="True"
+                                     FontFamily="Consolas" Background="Transparent" BorderThickness="0" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Ring -1: VMM -->
+            <TabItem Header="Ring −1 (VMM)">
+                <ScrollViewer>
+                    <StackPanel Margin="12" Spacing="8">
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="Virtual Machine Monitor (Ring −1)" FontWeight="Bold" />
+                                    <TextBlock x:Name="Rm1Status" FontFamily="Consolas" Foreground="#FF569CD6"
+                                               Text="VMM: NOT LOADED    Tracing: none    CPU: detecting..." />
+                                    <TextBlock x:Name="Rm1CpuCaps" Foreground="#FF888888"
+                                               Text="CpuCaps: VT-x=?  EPT=?  PT=?  VMFUNC=?  #VE=?  BTS=?  LBR=?" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                    <Button Content="Load VMM" Click="OnRm1LoadVmm" />
+                                    <Button Content="Unload" Click="OnRm1UnloadVmm" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Tracing and Memory Introspection" FontWeight="Bold" />
+                                <WrapPanel>
+                                    <Button Content="Start Intel PT" Click="OnRm1PtStart" Margin="0,0,4,4" />
+                                    <Button Content="Stop PT" Click="OnRm1PtStop" Margin="0,0,4,4" />
+                                    <Button Content="Start BTS" Click="OnRm1BtsStart" Margin="0,0,4,4" />
+                                    <Button Content="Stop BTS" Click="OnRm1BtsStop" Margin="0,0,4,4" />
+                                    <Button Content="Snapshot" Click="OnRm1Snapshot" Margin="0,0,4,4" />
+                                    <Button Content="Restore" Click="OnRm1Restore" Margin="0,0,4,4" />
+                                    <Button Content="EPT W^X Trap" Click="OnRm1EptTrap" Margin="0,0,4,4" />
+                                    <Button Content="Altp2m View" Click="OnRm1Altp2m" Margin="0,0,4,4" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text=".NET Protection Stripping (Ring −1)" FontWeight="Bold" />
+                                <WrapPanel>
+                                    <Button Content="Hook JIT Compiler" Click="OnRm1JitHook" Margin="0,0,4,4" />
+                                    <Button Content="Dump Method Bodies" Click="OnRm1MethodDump" Margin="0,0,4,4" />
+                                    <Button Content="Capture Decrypted IL" Click="OnRm1CaptureIl" Margin="0,0,4,4" />
+                                    <Button Content="Rebuild Assembly" Click="OnRm1RebuildAsm" Margin="0,0,4,4" />
+                                    <Button Content="▶ Full Auto-Strip" Click="OnRm1FullStrip" Margin="0,0,4,4" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF1B1C1F" CornerRadius="6" Padding="8" MinHeight="200">
+                            <TextBox x:Name="Rm1Log" IsReadOnly="True" AcceptsReturn="True"
+                                     FontFamily="Consolas" Background="Transparent" BorderThickness="0" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Ring 0: Kernel Driver -->
+            <TabItem Header="Ring 0 (Driver)">
+                <ScrollViewer>
+                    <StackPanel Margin="12" Spacing="8">
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="Kernel Monitor Driver (Ring 0)" FontWeight="Bold" />
+                                    <TextBlock x:Name="R0Status" FontFamily="Consolas" Foreground="#FF569CD6"
+                                               Text="Driver: NOT LOADED    Device: /dev/meru_kmon (Linux) | \\.\MeruKmon (Windows)" />
+                                    <TextBlock x:Name="R0Platform" Foreground="#FF888888" Text="Platform: detecting..." />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                    <Button Content="Load Driver" Click="OnR0Load" />
+                                    <Button Content="Status" Click="OnR0Status" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Driver Operations" FontWeight="Bold" />
+                                <WrapPanel>
+                                    <Button Content="Query Caps" Click="OnR0QueryCaps" Margin="0,0,4,4" />
+                                    <Button Content="Trigger SMI" Click="OnR0TriggerSmi" Margin="0,0,4,4" />
+                                    <Button Content="Alloc CommBuffer" Click="OnR0AllocComm" Margin="0,0,4,4" />
+                                    <Button Content="Process List" Click="OnR0ProcessList" Margin="0,0,4,4" />
+                                    <Button Content="Read Kernel Memory" Click="OnR0ReadKernel" Margin="0,0,4,4" />
+                                    <Button Content="IOCTL Monitor" Click="OnR0IoctlMon" Margin="0,0,4,4" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF1B1C1F" CornerRadius="6" Padding="8" MinHeight="200">
+                            <TextBox x:Name="R0Log" IsReadOnly="True" AcceptsReturn="True"
+                                     FontFamily="Consolas" Background="Transparent" BorderThickness="0" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Ring 3: User-mode .NET -->
+            <TabItem Header="Ring 3 (.NET)">
+                <ScrollViewer>
+                    <StackPanel Margin="12" Spacing="8">
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <TextBox x:Name="R3TargetBox" Grid.Column="0" FontFamily="Consolas" Watermark="Path to .NET assembly..." />
+                                <Button x:Name="R3BrowseBtn" Grid.Column="1" Content="Browse…" Click="OnR3Browse" Margin="4,0,4,0" />
+                                <Button x:Name="R3AnalyzeBtn" Grid.Column="2" Content="Analyze Protection" Click="OnR3Analyze" />
+                            </Grid>
+                        </Border>
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Protection Analysis" FontWeight="Bold" />
+                                <TextBlock x:Name="R3ProtInfo" FontFamily="Consolas" Foreground="#FF569CD6" TextWrapping="Wrap"
+                                           Text="(load a .NET assembly to analyze)" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF2D2D30" CornerRadius="6" Padding="12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Stripping Pipeline" FontWeight="Bold" />
+                                <WrapPanel>
+                                    <Button Content="Static Strip (Ring 3 only)" Click="OnR3StaticStrip" Margin="0,0,4,4" />
+                                    <Button Content="Emulator Strip" Click="OnR3EmuStrip" Margin="0,0,4,4" />
+                                    <Button Content="VMM Strip (Ring −1)" Click="OnR3VmmStrip" Margin="0,0,4,4" />
+                                    <Button Content="SMM Strip (Ring −2)" Click="OnR3SmmStrip" Margin="0,0,4,4" />
+                                    <Button Content="▶ Full Auto (all rings)" Click="OnR3FullAuto" Margin="0,0,4,4" />
+                                </WrapPanel>
+                                <TextBlock x:Name="R3StripStatus" Foreground="#FF888888"
+                                           Text="Pipeline: static → emulator → VMM → SMM (escalates on detection)" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FF1B1C1F" CornerRadius="6" Padding="8" MinHeight="200">
+                            <TextBox x:Name="R3Log" IsReadOnly="True" AcceptsReturn="True"
+                                     FontFamily="Consolas" Background="Transparent" BorderThickness="0" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Visualization -->
+            <TabItem Header="Visualize">
+                <Grid Margin="12" RowDefinitions="Auto,*">
+                    <Border Grid.Row="0" Background="#FF2D2D30" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Protection Layer Visualization" FontWeight="Bold" />
+                            <TextBlock Foreground="#FF888888" TextWrapping="Wrap"
+                                       Text="Visual map of protection layers, memory layout, and control-flow graph from ring −2/−1 tracing." />
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button Content="Memory Map" Click="OnVisMemMap" Margin="0,0,4,4" />
+                                <Button Content="Control Flow Graph" Click="OnVisCfg" Margin="0,0,4,4" />
+                                <Button Content="Protection Layers" Click="OnVisLayers" Margin="0,0,4,4" />
+                                <Button Content="Execution Timeline" Click="OnVisTimeline" Margin="0,0,4,4" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Row="1" Background="#FF1B1C1F" CornerRadius="6" Padding="8">
+                        <Canvas x:Name="VisCanvas" Background="Transparent" ClipToBounds="True" />
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Status bar -->
+        <Border Grid.Row="2" Background="#FF2D2D30" Padding="8,4">
+            <TextBlock x:Name="StatusText" Foreground="#FF888888" Text="MeruDevTools — Cross-platform (Windows + Kali Linux)" />
+        </Border>
+    </Grid>
+</Window>

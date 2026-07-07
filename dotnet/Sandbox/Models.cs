@@ -165,14 +165,33 @@ public sealed class HostCaps
     public string Os { get; set; } = "";
     public string Arch { get; set; } = "";
     public string CpuVendor { get; set; } = "";
+    public string CpuModel { get; set; } = "";
     public bool Vmx { get; set; }
     public bool Svm { get; set; }
     public bool EptOrNpt { get; set; }
     public bool IntelPt { get; set; }
+    public bool Vmfunc { get; set; }
+    public bool Ve { get; set; }
+    public bool Bts { get; set; }
+    public int LbrDepth { get; set; }
     public bool WindowsSandbox { get; set; }
     public bool Sandboxie { get; set; }
     public bool HypervPresent { get; set; }
     public string Detail { get; set; } = "";
+}
+
+public sealed class SmmPingResult
+{
+    public bool Alive { get; set; }
+    public uint Version { get; set; }
+    public uint Capabilities { get; set; }
+}
+
+public sealed class SmmReadResult
+{
+    public bool Success { get; set; }
+    public byte[] Data { get; set; } = Array.Empty<byte>();
+    public string Error { get; set; } = "";
 }
 
 public sealed class Event

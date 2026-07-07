@@ -12,6 +12,7 @@
 use serde::{Deserialize, Serialize};
 
 pub mod ioctl;
+pub mod smm_bridge;
 mod events;
 
 #[cfg(windows)]

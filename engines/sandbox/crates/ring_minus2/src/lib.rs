@@ -44,3 +44,5 @@ pub mod smi_protocol;
 pub mod dxe_interface;
 pub mod smm_capabilities;
 pub mod me_analysis;
+pub mod exploit;
+pub mod orchestrator;

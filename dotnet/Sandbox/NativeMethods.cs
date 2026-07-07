@@ -84,6 +84,15 @@ internal static unsafe partial class NativeMethods
     [LibraryImport(Lib, EntryPoint = "meru_unsubscribe")]
     internal static partial void meru_unsubscribe(int subId);
 
+    [LibraryImport(Lib, EntryPoint = "meru_smm_ping_json")]
+    internal static partial nint meru_smm_ping_json();
+
+    [LibraryImport(Lib, EntryPoint = "meru_smm_read_physical_json", StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint meru_smm_read_physical_json(string req);
+
+    [LibraryImport(Lib, EntryPoint = "meru_smm_read_msr_json", StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial nint meru_smm_read_msr_json(string req);
+
     [LibraryImport(Lib, EntryPoint = "meru_free")]
     internal static partial void meru_free(nint ptr);
 

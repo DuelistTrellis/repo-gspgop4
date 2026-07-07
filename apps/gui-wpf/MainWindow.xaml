@@ -378,6 +378,335 @@
                 </Grid>
             </TabItem>
 
+            <!-- ==================== RINGS CONTROL ==================== -->
+            <TabItem Header="Rings">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="Hardware privilege ring control. Manage Ring -2 (SMM), Ring -1 (VMM), Ring 0 (kernel driver), and Ring 3 (user-mode) subsystems for invisible .NET protection stripping." />
+
+                    <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0">
+
+                        <!-- Ring -2: SMM -->
+                        <TabItem Header="Ring −2 (SMM)">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Status -->
+                                <Border Grid.Row="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="System Management Mode (Ring −2)" FontWeight="Bold" Margin="0,0,0,4" />
+                                            <TextBlock x:Name="Rm2Status" FontFamily="Consolas" Foreground="{StaticResource Accent}"
+                                                       Text="Handler: NOT INSTALLED    Strategy: DXE Driver    SMI#: 0xBD" />
+                                            <TextBlock x:Name="Rm2SmramInfo" Foreground="{StaticResource Muted}" Margin="0,4,0,0"
+                                                       Text="SMRAM: base=unknown  size=unknown  (read IA32_SMRR_PHYSBASE at runtime)" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            <Button x:Name="Rm2PingBtn" Content="Ping" Click="OnRm2Ping" Margin="0,0,4,0" />
+                                            <Button x:Name="Rm2InstallBtn" Content="Install Handler" Click="OnRm2Install" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Operations -->
+                                <Border Grid.Row="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Operations" FontWeight="Bold" Margin="0,0,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="Rm2ReadMemBtn" Content="Read Physical Memory" Click="OnRm2ReadMem" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm2WriteMemBtn" Content="Write Physical Memory" Click="OnRm2WriteMem" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm2ReadMsrBtn" Content="Read MSR" Click="OnRm2ReadMsr" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm2WriteMsrBtn" Content="Write MSR" Click="OnRm2WriteMsr" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm2StealthBpBtn" Content="Stealth Breakpoint" Click="OnRm2StealthBp" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm2DumpMemBtn" Content="Dump Region" Click="OnRm2DumpRegion" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm2VerifyVmmBtn" Content="Verify VMM Integrity" Click="OnRm2VerifyVmm" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm2PeriodicBtn" Content="Periodic SMI Monitor" Click="OnRm2Periodic" Margin="0,0,4,4" />
+                                        </WrapPanel>
+                                        <Grid Margin="0,8,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="80" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Address:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                            <TextBox x:Name="Rm2AddrBox" Grid.Column="1" FontFamily="Consolas"
+                                                     VerticalContentAlignment="Center" Text="0x0" />
+                                            <TextBlock Grid.Column="2" Text="Size:" VerticalAlignment="Center" Margin="8,0,4,0" />
+                                            <TextBox x:Name="Rm2SizeBox" Grid.Column="3" FontFamily="Consolas"
+                                                     VerticalContentAlignment="Center" Text="0x1000" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Vulnerability Info -->
+                                <Border Grid.Row="2" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Firmware Vulnerabilities (Dell Inspiron 7577, BIOS v1.17.0)" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <TextBlock x:Name="Rm2VulnInfo" FontFamily="Consolas" Foreground="{StaticResource Muted}" TextWrapping="Wrap"
+                                                   Text="140 SMM modules, ALL lack CommBuffer validation&#x0a;Top targets: 116E1ACF (score 8/13), A3FF0EF5 (score 8/13), 6D4BAA0B (score 8/13)&#x0a;Attack: CommBuffer confusion → arbitrary SMRAM write → persistent code execution&#x0a;Alternative: DXE driver from ESP (Secure Boot OFF) — no exploit needed, reboot required" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Log -->
+                                <Border Grid.Row="3" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="Ring −2 Log" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <TextBox x:Name="Rm2Log" IsReadOnly="True" TextWrapping="NoWrap"
+                                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                                 FontFamily="Consolas" Background="#FF1B1C1F" />
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Ring -1: VMM / Hypervisor -->
+                        <TabItem Header="Ring −1 (VMM)">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Virtual Machine Monitor (Ring −1)" FontWeight="Bold" Margin="0,0,0,4" />
+                                            <TextBlock x:Name="Rm1Status" FontFamily="Consolas" Foreground="{StaticResource Accent}"
+                                                       Text="VMM: NOT LOADED    Tracing: none    CPU: detecting..." />
+                                            <TextBlock x:Name="Rm1CpuCaps" Foreground="{StaticResource Muted}" Margin="0,4,0,0"
+                                                       Text="CpuCaps: VT-x=?  EPT=?  PT=?  VMFUNC=?  #VE=?  BTS=?  LBR=?" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            <Button x:Name="Rm1LoadBtn" Content="Load VMM" Click="OnRm1LoadVmm" Margin="0,0,4,0" />
+                                            <Button x:Name="Rm1UnloadBtn" Content="Unload" Click="OnRm1UnloadVmm" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Tracing controls -->
+                                <Border Grid.Row="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Tracing &amp; Memory Introspection" FontWeight="Bold" Margin="0,0,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="Rm1PtStartBtn" Content="Start Intel PT" Click="OnRm1PtStart" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1PtStopBtn" Content="Stop PT" Click="OnRm1PtStop" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1BtsStartBtn" Content="Start BTS" Click="OnRm1BtsStart" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1BtsStopBtn" Content="Stop BTS" Click="OnRm1BtsStop" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1SnapshotBtn" Content="Snapshot" Click="OnRm1Snapshot" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1RestoreBtn" Content="Restore" Click="OnRm1Restore" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1EptTrapBtn" Content="EPT W^X Trap" Click="OnRm1EptTrap" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1Altp2mBtn" Content="Altp2m View" Click="OnRm1Altp2m" Margin="0,0,4,4" />
+                                        </WrapPanel>
+                                        <Grid Margin="0,8,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="Target PID:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                            <TextBox x:Name="Rm1PidBox" Grid.Column="1" FontFamily="Consolas"
+                                                     VerticalContentAlignment="Center" Text="0" />
+                                            <TextBlock Grid.Column="2" Text="VA range:" VerticalAlignment="Center" Margin="8,0,4,0" />
+                                            <TextBox x:Name="Rm1VaRangeBox" Grid.Column="3" FontFamily="Consolas"
+                                                     VerticalContentAlignment="Center" Text="0x400000-0x7FFFFFFF" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- .NET specific controls -->
+                                <Border Grid.Row="2" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text=".NET Protection Stripping (Ring −1)" FontWeight="Bold" Margin="0,0,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="Rm1JitHookBtn" Content="Hook JIT Compiler" Click="OnRm1JitHook" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1MethodDumpBtn" Content="Dump Method Bodies" Click="OnRm1MethodDump" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1DecryptBtn" Content="Capture Decrypted IL" Click="OnRm1CaptureIl" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1AsmRebuildBtn" Content="Rebuild Assembly" Click="OnRm1RebuildAsm" Margin="0,0,4,4" />
+                                            <Button x:Name="Rm1FullStripBtn" Content="▶ Full Auto-Strip" Click="OnRm1FullStrip" Margin="0,0,4,4" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="3" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="Ring −1 Log" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <TextBox x:Name="Rm1Log" IsReadOnly="True" TextWrapping="NoWrap"
+                                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                                 FontFamily="Consolas" Background="#FF1B1C1F" />
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Ring 0: Kernel Driver -->
+                        <TabItem Header="Ring 0 (Driver)">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Kernel Monitor Driver (Ring 0)" FontWeight="Bold" Margin="0,0,0,4" />
+                                            <TextBlock x:Name="R0Status" FontFamily="Consolas" Foreground="{StaticResource Accent}"
+                                                       Text="Driver: NOT LOADED    Device: \\.\MeruKmon (Windows) | /dev/meru_kmon (Linux)" />
+                                            <TextBlock x:Name="R0Platform" Foreground="{StaticResource Muted}" Margin="0,4,0,0"
+                                                       Text="Platform: detecting..." />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            <Button x:Name="R0LoadBtn" Content="Load Driver" Click="OnR0Load" Margin="0,0,4,0" />
+                                            <Button x:Name="R0StatusBtn" Content="Status" Click="OnR0Status" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border Grid.Row="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Driver Operations" FontWeight="Bold" Margin="0,0,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="R0QueryCapsBtn" Content="Query Caps" Click="OnR0QueryCaps" Margin="0,0,4,4" />
+                                            <Button x:Name="R0TriggerSmiBtn" Content="Trigger SMI" Click="OnR0TriggerSmi" Margin="0,0,4,4" />
+                                            <Button x:Name="R0AllocCommBtn" Content="Alloc CommBuffer" Click="OnR0AllocComm" Margin="0,0,4,4" />
+                                            <Button x:Name="R0ProcessListBtn" Content="Process List" Click="OnR0ProcessList" Margin="0,0,4,4" />
+                                            <Button x:Name="R0ReadKernelBtn" Content="Read Kernel Memory" Click="OnR0ReadKernel" Margin="0,0,4,4" />
+                                            <Button x:Name="R0IoctlMonBtn" Content="IOCTL Monitor" Click="OnR0IoctlMon" Margin="0,0,4,4" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="Ring 0 Log" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <TextBox x:Name="R0Log" IsReadOnly="True" TextWrapping="NoWrap"
+                                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                                 FontFamily="Consolas" Background="#FF1B1C1F" />
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Ring 3: User-mode / .NET -->
+                        <TabItem Header="Ring 3 (.NET)">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="R3TargetBox" Grid.Column="0" FontFamily="Consolas"
+                                                 VerticalContentAlignment="Center" Text="" />
+                                        <Button x:Name="R3BrowseBtn" Grid.Column="1" Content="Browse…" Click="OnBrowse" Margin="4,0,4,0" />
+                                        <Button x:Name="R3AnalyzeBtn" Grid.Column="2" Content="Analyze Protection" Click="OnR3Analyze" />
+                                    </Grid>
+                                </Border>
+
+                                <Border Grid.Row="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Protection Analysis" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <TextBlock x:Name="R3ProtInfo" FontFamily="Consolas" Foreground="{StaticResource Accent}" TextWrapping="Wrap"
+                                                   Text="(load a .NET assembly to analyze)" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="2" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Stripping Pipeline" FontWeight="Bold" Margin="0,0,0,8" />
+                                        <WrapPanel>
+                                            <Button x:Name="R3StaticStripBtn" Content="Static Strip (Ring 3 only)" Click="OnR3StaticStrip" Margin="0,0,4,4" />
+                                            <Button x:Name="R3EmuStripBtn" Content="Emulator Strip" Click="OnR3EmuStrip" Margin="0,0,4,4" />
+                                            <Button x:Name="R3VmmStripBtn" Content="VMM Strip (Ring −1)" Click="OnR3VmmStrip" Margin="0,0,4,4" />
+                                            <Button x:Name="R3SmmStripBtn" Content="SMM Strip (Ring −2)" Click="OnR3SmmStrip" Margin="0,0,4,4" />
+                                            <Button x:Name="R3FullAutoBtn" Content="▶ Full Auto (all rings)" Click="OnR3FullAuto" Margin="0,0,4,4" />
+                                        </WrapPanel>
+                                        <TextBlock x:Name="R3StripStatus" Foreground="{StaticResource Muted}" Margin="0,8,0,0"
+                                                   Text="Pipeline: static → emulator → VMM → SMM (escalates on detection)" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="3" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="Strip Log" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <TextBox x:Name="R3Log" IsReadOnly="True" TextWrapping="NoWrap"
+                                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                                 FontFamily="Consolas" Background="#FF1B1C1F" />
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <!-- Visualization -->
+                        <TabItem Header="Visualize">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="Protection Layer Visualization" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap"
+                                                   Text="Visual map of protection layers, memory layout, and control-flow graph from ring −2/−1 tracing." />
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <Button x:Name="VisMemMapBtn" Content="Memory Map" Click="OnVisMemMap" Margin="0,0,4,4" />
+                                            <Button x:Name="VisCfgBtn" Content="Control Flow Graph" Click="OnVisCfg" Margin="0,0,4,4" />
+                                            <Button x:Name="VisLayersBtn" Content="Protection Layers" Click="OnVisLayers" Margin="0,0,4,4" />
+                                            <Button x:Name="VisTimelineBtn" Content="Execution Timeline" Click="OnVisTimeline" Margin="0,0,4,4" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Top" Text="Visualization Canvas" FontWeight="Bold" Margin="0,0,0,4" />
+                                        <Canvas x:Name="VisCanvas" Background="#FF1B1C1F" ClipToBounds="True" />
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                    </TabControl>
+                </Grid>
+            </TabItem>
+
             <!-- ==================== TEST (run every module against a target) ==================== -->
             <TabItem Header="Test">
                 <Grid Margin="12">
