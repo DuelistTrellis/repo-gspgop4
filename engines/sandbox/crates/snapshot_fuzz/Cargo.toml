@@ -1,0 +1,18 @@
+[package]
+name = "snapshot_fuzz"
+description = "Ring-3 snapshot-fuzzing / time-travel engine (Phase 8, D25): coverage-guided mutator, corpus + crash triage driving the ring -1 VMM snapshot/IPT primitives through the ring-0 bridge; registers as a meru_core::Engine plugin."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../../../../platform/crates/meru_abi" }
+meru_core = { path = "../../../../platform/crates/meru_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+hypervisor = { path = "../hypervisor" }
+
+[target.'cfg(windows)'.dependencies]
+ring0_bridge = { path = "../ring0_bridge" }

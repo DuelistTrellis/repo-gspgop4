@@ -1,0 +1,21 @@
+[package]
+name = "meru_selftest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+# A standalone diagnostics binary the user runs on their own machine. It exercises
+# every v6.0 phase (D0..D3) in-process with known-answer assertions, probes the
+# toolchain, and writes a timestamped log the user can send back for validation.
+[[bin]]
+name = "meru-selftest"
+path = "src/main.rs"
+
+[dependencies]
+meru_abi = { path = "../../platform/crates/meru_abi" }
+meru_mba = { path = "../../engines/analysis/crates/meru_mba" }
+provenance_core = { path = "../../engines/analysis/crates/provenance_core" }
+clr_unwrap = { path = "../../engines/agent/crates/clr_unwrap" }
+hypervisor = { path = "../../engines/sandbox/crates/hypervisor" }
+analysis_core = { path = "../../engines/analysis/crates/analysis_core" }

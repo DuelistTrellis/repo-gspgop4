@@ -1,0 +1,69 @@
+;
+; MeruKmon.inf - install information for the MeruKmon ring-0 monitor driver.
+;
+; This registers a FS minifilter + WDM control device. Signed installation is
+; required on production Windows; on a test box enable test-signing first
+; (`bcdedit /set testsigning on`, reboot) and sign with a test cert.
+;
+[Version]
+Signature   = "$Windows NT$"
+Class       = "ActivityMonitor"
+ClassGuid   = {b86dff51-a31e-4bac-b3cf-e8cfe75c9fc2}
+Provider    = %ProviderName%
+DriverVer   =
+CatalogFile = MeruKmon.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir          = 12
+MeruKmon.DriverFiles    = 12            ; %windir%\system32\drivers
+
+[DefaultInstall.NTamd64]
+OptionDesc  = %ServiceDesc%
+CopyFiles   = MeruKmon.DriverFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService  = %ServiceName%,,MeruKmon.Service
+
+[DefaultUninstall.NTamd64]
+LegacyUninstall = 1
+DelFiles        = MeruKmon.DriverFiles
+
+[DefaultUninstall.NTamd64.Services]
+DelService  = %ServiceName%,0x200        ; SPSVCINST_STOPSERVICE
+
+[MeruKmon.Service]
+DisplayName     = %ServiceName%
+Description     = %ServiceDesc%
+ServiceBinary   = %12%\MeruKmon.sys
+Dependencies    = FltMgr
+ServiceType     = 2                       ; SERVICE_FILE_SYSTEM_DRIVER
+StartType       = 3                       ; SERVICE_DEMAND_START
+ErrorControl    = 1                       ; SERVICE_ERROR_NORMAL
+LoadOrderGroup  = "FSFilter Activity Monitor"
+AddReg          = MeruKmon.AddRegistry
+
+[MeruKmon.AddRegistry]
+HKR,"Parameters","SupportedFeatures",0x00010001,0x3
+HKR,"Parameters\Instances","DefaultInstance",0x00000000,%DefaultInstance%
+HKR,"Parameters\Instances\"%Instance1.Name%,"Altitude",0x00000000,%Instance1.Altitude%
+HKR,"Parameters\Instances\"%Instance1.Name%,"Flags",0x00010001,%Instance1.Flags%
+
+[MeruKmon.DriverFiles]
+MeruKmon.sys
+
+[SourceDisksFiles]
+MeruKmon.sys = 1,,
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[Strings]
+ProviderName        = "meru_ii"
+ServiceName         = "MeruKmon"
+ServiceDesc         = "MeruDevTools ring-0 activity monitor"
+DiskName            = "MeruKmon Source Media"
+DefaultInstance     = "MeruKmon Instance"
+Instance1.Name      = "MeruKmon Instance"
+Instance1.Altitude  = "421000"
+Instance1.Flags     = 0x0                 ; allow all attachments

@@ -1,0 +1,28 @@
+[package]
+name = "meru_host"
+description = "C-ABI cdylib: the single entry point the C# GUI / CLI use to drive the MeruDevTools platform core."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "meru_host"
+crate-type = ["cdylib"]
+
+[dependencies]
+meru_abi = { path = "../meru_abi" }
+meru_core = { path = "../meru_core" }
+sandbox_core = { path = "../../../engines/sandbox/crates/sandbox_core" }
+agent_core = { path = "../../../engines/agent/crates/agent_core" }
+analysis_core = { path = "../../../engines/analysis/crates/analysis_core" }
+meru_mba = { path = "../../../engines/analysis/crates/meru_mba" }
+meru_ai = { path = "../../../engines/analysis/crates/meru_ai" }
+provenance_core = { path = "../../../engines/analysis/crates/provenance_core" }
+clr_unwrap = { path = "../../../engines/agent/crates/clr_unwrap" }
+hypervisor = { path = "../../../engines/sandbox/crates/hypervisor" }
+snapshot_fuzz = { path = "../../../engines/sandbox/crates/snapshot_fuzz" }
+emu_core = { path = "../../../engines/emu/crates/emu_core" }
+cloud_providers = { path = "../../../engines/sandbox/crates/cloud_providers" }
+serde = { workspace = true }
+serde_json = { workspace = true }

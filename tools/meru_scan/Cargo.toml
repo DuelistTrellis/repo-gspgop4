@@ -1,0 +1,18 @@
+[package]
+name = "meru_scan"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "meru-scan"
+path = "src/main.rs"
+
+[dependencies]
+meru_abi = { path = "../../platform/crates/meru_abi" }
+meru_core = { path = "../../platform/crates/meru_core" }
+analysis_core = { path = "../../engines/analysis/crates/analysis_core" }
+static_triage = { path = "../../engines/analysis/crates/static_triage" }
+serde_json = { workspace = true }

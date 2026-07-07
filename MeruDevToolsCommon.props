@@ -1,0 +1,24 @@
+<Project>
+
+    <PropertyGroup>
+
+        <TargetFrameworks>net48;net10.0</TargetFrameworks>
+        <TargetFramework Condition="'$(TargetFrameworks)' == ''">net10.0</TargetFramework>
+        <IsDotNetFramework>false</IsDotNetFramework>
+        <IsDotNet>false</IsDotNet>
+        <IsSelfContainedDotNet>false</IsSelfContainedDotNet>
+        <IsDotNetFramework Condition="$(TargetFramework.StartsWith(net4))">true</IsDotNetFramework>
+        <IsDotNet Condition="!$(TargetFramework.StartsWith(net4))">true</IsDotNet>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+        <NeutralLanguage>en</NeutralLanguage>
+        <Version>1.0.0.0</Version>
+        <InformationalVersion>v1.0.0</InformationalVersion>
+        <Copyright>Copyright (C) 2026 meru-dev-tools</Copyright>
+        <Description>A deobfuscator, unpacker and VM-devirtualizer for .NET Reactor protected assemblies.</Description>
+        <Company>meru-dev-tools</Company>
+        <DebugType>embedded</DebugType>
+        
+    </PropertyGroup>
+    
+</Project>

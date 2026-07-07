@@ -1,0 +1,23 @@
+{
+  "themida_winlicense_vm": {
+    "bytes": "8B????83????33",
+    "mask": "FF0000FF0000FF",
+    "type": "THEMIDA",
+    "description": "Themida/WinLicense VM handler fetch-decode-xor",
+    "confidence": 0.72
+  },
+  "themida_oreans_marker": {
+    "bytes": "4F7265616E73",
+    "mask": "FFFFFFFFFFFF",
+    "type": "THEMIDA",
+    "description": "Oreans Technologies string marker",
+    "confidence": 0.95
+  },
+  "code_virtualizer_entry": {
+    "bytes": "EB01??68",
+    "mask": "FFFF00FF",
+    "type": "CODE_VIRTUALIZER",
+    "description": "Code Virtualizer jmp+1 obfuscated entry",
+    "confidence": 0.7
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "ring0_bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "User-mode client for the MeruKmon ring-0 driver (\\\\.\\MeruKmon)."
+
+[dependencies]
+serde = { workspace = true }
+
+[lib]
+name = "ring0_bridge"
+path = "src/lib.rs"

@@ -1,0 +1,34 @@
+va-build/bin/
+va-build/obj/
+costura-extract/bin/
+costura-extract/obj/
+**/bin/
+**/obj/
+# ...but keep Rust cargo binary sources (src/bin/*.rs), which the broad **/bin/ swallows
+!**/src/bin/
+!**/src/bin/**
+repro/*.probe.dll
+repro/*.include.txt
+repro/deps/
+
+# session
+repro/*.exe
+*.devirt-report.tsv
+*.ilverify.txt
+*.include.txt
+*.clean-include.txt
+*.log
+nuget-packages/
+.vs/
+
+# rust
+target/
+**/target/
+Cargo.lock
+
+# unified output
+dist/
+
+# Python bytecode
+__pycache__/
+*.pyc

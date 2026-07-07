@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <OutputType>Exe</OutputType>
+        <ApplicationIcon>Logo.ico</ApplicationIcon>
+        <RollForward>Major</RollForward>
+        <!-- Renamed by scope: handles managed .NET VMs (Eziriz/Eazfuscator/VMProtect). -->
+        <AssemblyName>ManagedVmDevirtualizer</AssemblyName>
+        <!-- Isolated output: VMAttack pulls AsmResolver 6.0 (via the shared vendored Echo). -->
+        <OutputPath>..\..\..\..\..\bin\$(Configuration)\vmattack\</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\VMAttack.Core\VMAttack.Core.csproj"/>
+        <ProjectReference Include="..\VMAttack.Pipeline\VMAttack.Pipeline.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Serilog" Version="4.2.0"/>
+        <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0"/>
+    </ItemGroup>
+
+</Project>

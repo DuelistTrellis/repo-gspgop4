@@ -1,0 +1,139 @@
+/*
+    Copyright (C) 2021 CodeStrikers.org
+    This file is part of MeruDevTools.
+    MeruDevTools is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    MeruDevTools is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License
+    along with MeruDevTools.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using MeruDevTools.Core.Abstractions;
+
+namespace MeruDevTools.Core
+{
+    public class Logger : ILogger
+    {
+        public void Info(string message)
+        {
+            Console.Write("  [");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.Write("INFO");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.Write("] ");
+            Console.WriteLine(message);
+        }
+
+        public void Warn(string message)
+        {
+            Console.Write("  [");
+            Console.ForegroundColor = ConsoleColor.DarkYellow;
+            Console.Write("WARN");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.Write("] ");
+            Console.WriteLine(message);
+        }
+
+        public void Error(string message)
+        {
+            Console.Write("  [");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.Write("ERROR");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.Write("] ");
+            Console.WriteLine(message);
+        }
+
+        public void Debug(string message)
+        {
+            Console.Write("  [");
+            Console.ForegroundColor = ConsoleColor.DarkGray;
+            Console.Write("DEBUG");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.Write("] ");
+            Console.WriteLine(message);
+        }
+
+        public void PrintUsage()
+        {
+            var arguments = new List<string>
+            {
+                "--dec-methods BOOL", "              Decrypt methods body (True)",
+                "--fix-proxy BOOL", "                Fix proxied calls (True)",
+                "--dec-strings BOOL", "              Decrypt strings (True)",
+                "--dec-rsrc BOOL", "                 Decrypt assembly resources (True)",
+                "--dec-bools BOOL", "                Decrypt booleans (True)",
+                "--deob-cflow BOOL", "               Deobfuscate control flow (True)",
+                "--deob-tokens BOOL", "              Deobfuscate tokens (True)",
+                "--dump-asm BOOL", "                 Dump embedded assemblies (True)",
+                "--dump-costura BOOL", "             Dump assemblies that embedded by \"Costura.Fody\" (True)",
+                "--inline-methods BOOL", "           Inline short methods (True)",
+                "--rem-antis BOOL", "                Remove anti tamper & anti debugger (True)",
+                "--rem-sn BOOL", "                   Remove strong name removal protection (True)",
+                "--rem-calls BOOL", "                Remove calls to obfuscator methods (True)",
+                "--rem-junks BOOL", "                Remove junk types, methods, fields, etc... (True)",
+                "--rename FLAGS",
+                "                  Rename n(amespaces), t(ypes), m(ethods), p(rops), e(vents), f(ields)",
+                "--rename-short BOOL", "             Remove short names (False)",
+                "--dont-rename BOOL", "              Don't rename classes, methods, etc... (False)",
+                "--keep-types BOOL", "               Keep obfuscator types, methods, fields, etc... (False)",
+                "--preserve-all BOOL", "             Preserve all metadata tokens (False)",
+                "--keep-max-stack BOOL", "           Keep old max stack value (False)",
+                "--no-pause BOOL", "                 Close cli immediately after deobfuscation (False)",
+                "--dynamic BOOL", "                  Dynamically dump runtime-decrypted embedded assemblies (False)",
+                "--dynamic-run-entry BOOL", "        Also run the entry point while dumping (False)",
+                "--dynamic-wait SEC", "              Seconds to let the target run while dumping (12)"
+            };
+            Console.Write("  Usage: ");
+            Console.ForegroundColor = ConsoleColor.Gray;
+            Console.WriteLine("meru-dev-tools <AssemblyPath> <Options>\r\n");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("  Options:");
+            Console.ForegroundColor = ConsoleColor.Gray;
+            for (var i = 0; i < arguments.Count; i += 2)
+                Console.WriteLine("  " + arguments[i] + "   " + arguments[i + 1]);
+            Console.ForegroundColor = ConsoleColor.White;
+        }
+
+        public void PrintLogo()
+        {
+            Console.Clear();
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(@"
+  ███╗   ███╗███████╗██████╗ ██╗   ██╗
+  ████╗ ████║██╔════╝██╔══██╗██║   ██║
+  ██╔████╔██║█████╗  ██████╔╝██║   ██║
+  ██║╚██╔╝██║██╔══╝  ██╔══██╗██║   ██║
+  ██║ ╚═╝ ██║███████╗██║  ██║╚██████╔╝
+  ╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝
+      d e d v _ t o o l s
+");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine("  meru-dev-tools - .NET Reactor deobfuscator / VM-devirtualizer");
+            Console.Write("  Version: ");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            Console.WriteLine((Attribute.GetCustomAttribute(
+                    Assembly.GetEntryAssembly() ?? throw new InvalidOperationException(),
+                    typeof(AssemblyInformationalVersionAttribute)) as AssemblyInformationalVersionAttribute)
+                ?.InformationalVersion);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.Write("  Supported .NET Reactor versions: ");
+            Console.ForegroundColor = ConsoleColor.Gray;
+            Console.Write("(");
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+            Console.Write("From 6.0 To 6.9");
+            Console.ForegroundColor = ConsoleColor.Gray;
+            Console.Write(") ");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine(Environment.NewLine + "  ==========================================================\r\n");
+        }
+    }
+}

@@ -1,0 +1,92 @@
+# MeruDevTools — bundled Sigma-style behaviour rules (Phase 4).
+#
+# This is a pragmatic *subset* of the Sigma spec matched against the platform's
+# BehaviorTrace. Each rule has a title/id/level, optional ATT&CK technique ids,
+# and a `detection` block of named selections plus a boolean `condition`.
+#
+# Selection semantics (Sigma-compatible subset):
+#   * a selection is a map of field -> list of needles
+#   * within a selection, fields are AND'd; needles within a field are OR'd
+#   * a needle matches if it is a case-insensitive substring of any entry in the
+#     mapped trace field
+# Condition grammar: selection names combined with `and` / `or`, plus the
+#   aggregates `all of them`, `any of them`, `1 of them`.
+#
+# Field -> trace mapping: process|image|commandline -> processes_spawned;
+#   file|targetfilename -> files_written; registry|targetobject -> registry_keys;
+#   network|destination -> network_endpoints; module|imageloaded -> loaded_modules;
+#   api -> api_calls; syscall -> syscalls; yara -> yara_hits.
+
+- title: Shell or script interpreter spawned
+  id: proc-shell-exec
+  level: high
+  attack: [T1059]
+  detection:
+    selection:
+      process: ["cmd.exe", "powershell", "pwsh", "wscript", "cscript", "/bin/sh", "/bin/bash"]
+    condition: selection
+
+- title: Encoded PowerShell command
+  id: proc-powershell-encoded
+  level: critical
+  attack: [T1059.001, T1027]
+  detection:
+    selection:
+      process: ["-encodedcommand", "-enc ", "-e jab", "frombase64string"]
+    condition: selection
+
+- title: Run-key persistence written
+  id: reg-run-key
+  level: high
+  attack: [T1547.001]
+  detection:
+    selection:
+      registry: ["\\currentversion\\run", "\\currentversion\\runonce"]
+    condition: selection
+
+- title: Service registry modification
+  id: reg-service
+  level: medium
+  attack: [T1543.003]
+  detection:
+    selection:
+      registry: ["\\services\\", "\\controlset"]
+    condition: selection
+
+- title: Executable dropped into a startup or temp location
+  id: file-drop-autostart
+  level: medium
+  attack: [T1105]
+  detection:
+    selection:
+      file: ["\\start menu\\programs\\startup", "\\appdata\\", "\\temp\\", "/tmp/"]
+    ext:
+      file: [".exe", ".dll", ".scr", ".bat", ".ps1"]
+    condition: selection and ext
+
+- title: Network connection to a raw IP or C2-like host
+  id: net-connect
+  level: medium
+  attack: [T1071]
+  detection:
+    selection:
+      network: ["http://", "https://", ".onion", ":4444", ":1337"]
+    condition: selection
+
+- title: Suspicious module loaded
+  id: mod-suspicious
+  level: low
+  attack: [T1129]
+  detection:
+    selection:
+      module: ["vaultcli", "wininet", "ws2_32", "dbghelp"]
+    condition: selection
+
+- title: Credential-access API surface
+  id: api-cred-access
+  level: high
+  attack: [T1003]
+  detection:
+    selection:
+      api: ["lsass", "minidumpwritedump", "cryptunprotectdata"]
+    condition: selection

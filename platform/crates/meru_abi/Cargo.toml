@@ -1,0 +1,11 @@
+[package]
+name = "meru_abi"
+description = "Shared data contracts (Case, Artifact, Pipeline, Event, RunResult, HostCaps) for the MeruDevTools platform."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

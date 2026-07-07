@@ -1,0 +1,35 @@
+# ring_minus1 — bare-metal Rust VMM (ring -1, plan Phase 7).
+#
+# This crate is OUTSIDE the workspace (plan D33) because it targets a custom
+# bare-metal triple and cannot build with `cargo build` at the repo root.
+# Build with:
+#   cargo +nightly build -p ring_minus1 --target x86_64-unknown-none --release
+#
+# The ring-0 driver (`native/ring0_driver`) links against the resulting static
+# library and loads the VMM at runtime (D17).
+
+[package]
+name = "ring_minus1"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["meru-dev-tools"]
+description = "MeruDevTools ring -1 VMM: VT-x/AMD-V, EPT/NPT, altp2m, IPT, VMI, snapshots"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[features]
+default = ["intel"]
+intel = []
+amd = []
+altp2m = ["intel"]
+ipt = ["intel"]
+
+[dependencies]
+# no external deps — pure no_std, core only
+
+[profile.release]
+opt-level = 2
+lto = true
+panic = "abort"

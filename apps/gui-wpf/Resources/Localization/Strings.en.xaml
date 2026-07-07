@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- English (default) localization strings for MeruDevTools GUI -->
+
+    <!-- Window / Title Bar -->
+    <sys:String x:Key="App.Title">MeruDevTools</sys:String>
+    <sys:String x:Key="App.Subtitle">Protected Software Research Platform</sys:String>
+    <sys:String x:Key="App.Developer">Developer: meru_ii</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Tab.Simple">Simple</sys:String>
+    <sys:String x:Key="Tab.Expert">Expert</sys:String>
+    <sys:String x:Key="Tab.Timeline">Timeline</sys:String>
+    <sys:String x:Key="Tab.NodeGraph">Pipeline Graph</sys:String>
+
+    <!-- Simple Mode -->
+    <sys:String x:Key="Simple.TargetLabel">Target assembly</sys:String>
+    <sys:String x:Key="Simple.Browse">Browse...</sys:String>
+    <sys:String x:Key="Simple.Analyze">Analyze / Unprotect</sys:String>
+    <sys:String x:Key="Simple.Ready">Ready.</sys:String>
+    <sys:String x:Key="Simple.Running">Running default pipeline...</sys:String>
+    <sys:String x:Key="Simple.PickTarget">Pick an existing target file first.</sys:String>
+    <sys:String x:Key="Simple.Result">Result</sys:String>
+    <sys:String x:Key="Simple.Artifacts">Artifacts</sys:String>
+    <sys:String x:Key="Simple.Log">Log</sys:String>
+    <sys:String x:Key="Simple.Verdict">Verdict</sys:String>
+    <sys:String x:Key="Simple.Score">Score</sys:String>
+    <sys:String x:Key="Simple.Done">Done</sys:String>
+
+    <!-- Expert Mode -->
+    <sys:String x:Key="Expert.Refresh">Refresh host info</sys:String>
+    <sys:String x:Key="Expert.Capabilities">Capabilities</sys:String>
+    <sys:String x:Key="Expert.Engines">Engines</sys:String>
+    <sys:String x:Key="Expert.Providers">Providers</sys:String>
+    <sys:String x:Key="Expert.PipelineStages">Pipeline stages</sys:String>
+    <sys:String x:Key="Expert.Add">Add</sys:String>
+    <sys:String x:Key="Expert.Remove">Remove</sys:String>
+    <sys:String x:Key="Expert.DefaultPipeline">Default pipeline</sys:String>
+    <sys:String x:Key="Expert.BlockNetwork">Block network</sys:String>
+    <sys:String x:Key="Expert.DotNetIL">.NET IL</sys:String>
+    <sys:String x:Key="Expert.SnapshotFuzz">Snapshot Fuzz</sys:String>
+    <sys:String x:Key="Expert.TTD">TTD</sys:String>
+    <sys:String x:Key="Expert.Emulation">Emulation</sys:String>
+    <sys:String x:Key="Expert.Provider">Provider:</sys:String>
+    <sys:String x:Key="Expert.RunPipeline">Run pipeline</sys:String>
+    <sys:String x:Key="Expert.LiveEvents">Live events / log</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="Grid.Engine">Engine</sys:String>
+    <sys:String x:Key="Grid.Ring">Ring</sys:String>
+    <sys:String x:Key="Grid.Available">OK</sys:String>
+    <sys:String x:Key="Grid.Provider">Provider</sys:String>
+    <sys:String x:Key="Grid.Op">Op</sys:String>
+    <sys:String x:Key="Grid.Params">Params (k=v;k=v)</sys:String>
+
+    <!-- Status -->
+    <sys:String x:Key="Status.Working">Working...</sys:String>
+    <sys:String x:Key="Status.HostUnavailable">Host unavailable</sys:String>
+    <sys:String x:Key="Status.RefreshFailed">Refresh failed</sys:String>
+
+    <!-- Timeline -->
+    <sys:String x:Key="Timeline.Title">Analysis Timeline</sys:String>
+    <sys:String x:Key="Timeline.NoEvents">No events yet</sys:String>
+
+    <!-- Node Graph -->
+    <sys:String x:Key="NodeGraph.Title">Pipeline Node Graph</sys:String>
+    <sys:String x:Key="NodeGraph.AddNode">Add Node</sys:String>
+    <sys:String x:Key="NodeGraph.RemoveNode">Remove Node</sys:String>
+    <sys:String x:Key="NodeGraph.Connect">Connect</sys:String>
+    <sys:String x:Key="NodeGraph.AutoLayout">Auto Layout</sys:String>
+
+    <!-- Hardening / Security -->
+    <sys:String x:Key="Security.RunAudit">Run Security Audit</sys:String>
+    <sys:String x:Key="Security.AntiDetect">Anti-Detect Check</sys:String>
+    <sys:String x:Key="Security.Passed">Passed</sys:String>
+    <sys:String x:Key="Security.Failed">Failed</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings.Language">Language</sys:String>
+    <sys:String x:Key="Settings.Theme">Theme</sys:String>
+    <sys:String x:Key="Settings.ThemeDark">Dark</sys:String>
+    <sys:String x:Key="Settings.ThemeLight">Light</sys:String>
+
+    <!-- Privacy Warning -->
+    <sys:String x:Key="Privacy.CloudWarning">This will submit your sample to an external service. Your file may be stored and shared publicly. Continue?</sys:String>
+    <sys:String x:Key="Privacy.CloudTitle">Privacy Warning</sys:String>
+</ResourceDictionary>

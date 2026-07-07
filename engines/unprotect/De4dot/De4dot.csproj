@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\De4dotEngine.props" />
+
+  <PropertyGroup>
+    <AssemblyName>de4dot.code</AssemblyName>
+    <RootNamespace>de4dot.code</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Update="deobfuscators\Agile_NET\vm\v2\CsvmResources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CsvmResources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Runtime.Remoting" Condition="'$(De4DotNetFramework)' == 'true'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="8.0.8" Condition="'$(De4DotNetFramework)' != 'true'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\De4dot.AssemblyData\De4dot.AssemblyData.csproj" />
+    <ProjectReference Include="..\De4dot.Blocks\De4dot.Blocks.csproj" />
+    <ProjectReference Include="..\De4dot.Mdecrypt\De4dot.Mdecrypt.csproj" />
+  </ItemGroup>
+
+</Project>

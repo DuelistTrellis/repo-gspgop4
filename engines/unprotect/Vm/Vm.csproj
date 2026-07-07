@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Renamed by scope: static VMProtect (.NET) devirtualizer (vendored de4vmp). -->
+    <AssemblyName>VMProtectDevirtualizer</AssemblyName>
+    <RootNamespace>de4vmp.Core</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>..\..\..\bin\$(Configuration)\</OutputPath>
+    <DebugType>embedded</DebugType>
+    <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;NU1701</NoWarn>
+    <Description>Vendored de4vmp (VMProtect .NET) static devirtualizer engine</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AsmResolver" Version="5.4.0" />
+    <PackageReference Include="AsmResolver.DotNet" Version="5.4.0" />
+    <PackageReference Include="AsmResolver.PE" Version="5.4.0" />
+    <PackageReference Include="AsmResolver.PE.File" Version="5.4.0" />
+  </ItemGroup>
+
+</Project>

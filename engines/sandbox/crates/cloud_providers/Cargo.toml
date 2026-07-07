@@ -1,0 +1,15 @@
+[package]
+name = "cloud_providers"
+description = "Cloud sandbox providers (Phase 10): CAPEv2 and ANY.RUN REST API clients as meru_core::Engine plugins. Remote ring (off-box analysis with privacy warning)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../../../../platform/crates/meru_abi" }
+meru_core = { path = "../../../../platform/crates/meru_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+reqwest = { workspace = true }

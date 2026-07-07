@@ -1,0 +1,35 @@
+{
+  "LastMultiplexerIndex": 0,
+  "LastBackendIndex": 0,
+  "Multiplexers": [
+    {
+      "DisplayName": "SDconnect",
+      "MultiplexerName": "SDconnect",
+      "Multiplexer_ID": 0
+    },
+    {
+      "DisplayName": "eCOM",
+      "MultiplexerName": "eCOM",
+      "Multiplexer_ID": 1
+    },
+    {
+      "DisplayName": "BoschVCI",
+      "MultiplexerName": "BoschVCI",
+      "Multiplexer_ID": 2
+    },
+    {
+      "DisplayName": "MblinkVCI",
+      "MultiplexerName": "MblinkVCI",
+      "Multiplexer_ID": 3
+    },
+    {
+      "DisplayName": "EnetCable",
+      "MultiplexerName": "EnetCable",
+      "Multiplexer_ID": 4
+    }
+  ],
+  "UserName": null,
+  "Pasword": null,
+  "RememberMe": false,
+  "Baudrate": 500000
+}

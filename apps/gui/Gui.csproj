@@ -1,0 +1,141 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\MeruDevToolsCommon.props" />
+
+  <PropertyGroup>
+
+    <TargetFrameworks>net48</TargetFrameworks>
+    <OutputPath>..\..\bin\$(Configuration)\</OutputPath>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>meru-dev_tools</AssemblyName>
+    <RootNamespace>MeruDevTools.GUI</RootNamespace>
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+    <Prefer32Bit>True</Prefer32Bit>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+
+    <Compile Update="UserControls\NRSCheckBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="UserControls\NRSButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="UserControls\NRSScrollBar.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="UserControls\NRSTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Content Include="Icon.ico" />
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <PackageReference Include="dnlib" Version="4.5.0" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="System.Resources.Extensions" Version="4.6.0" />
+    <!-- Used by the "Update DIE Database" menu item to unzip the downloaded signature database. -->
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+
+  </ItemGroup>
+
+  <!-- The JIT NecroBit dumper (jithook) and the baker (nbbake) are compiled from source as build
+       dependencies of the GUI, so they are built alongside it (not shipped as prebuilt exes).
+       ReferenceOutputAssembly=false: we only need their exe outputs next to the GUI, not an
+       assembly reference. Their own OutputPath routes the exes into the shared bin folder. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\engines\unprotect\Jit\jithook.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+      <Private>false</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\engines\unprotect\Bake\bake.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+      <Private>false</Private>
+    </ProjectReference>
+
+    <!-- VM-devirtualization pipeline driven from the GUI's "VM Devirtualize" dialog: vmtrace (net48,
+         routes its exe into the shared bin) dumps the live VM image; vmanalyzer (net10) lowers the VM
+         bytecode back to CIL. vmanalyzer keeps its own net10 output folder, which the target below
+         copies next to the GUI together with the static vm-analysis\*.tsv artifacts. -->
+    <ProjectReference Include="..\..\engines\unprotect\Vmtrace\vmtrace.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <_VmAnalysisArtifact Include="..\..\vm-analysis\handler_semantics.tsv" />
+    <_VmAnalysisArtifact Include="..\..\vm-analysis\handler_deltas.tsv" />
+    <_VmAnalysisArtifact Include="..\..\vm-analysis\opcode_table.tsv" />
+    <_VmAnalysisArtifact Include="..\..\vm-analysis\handlers.tsv" />
+    <_VmAnalysisArtifact Include="..\..\vm-analysis\methodids.tsv" />
+  </ItemGroup>
+
+  <!-- Build the net10 vmanalyzer in its own TF context (RemoveProperties=TargetFramework avoids
+       inheriting the GUI's net48), then stage its runtime + the static vm-analysis\*.tsv artifacts next
+       to the GUI so the "VM Devirtualize" dialog finds them without a dev tree (vmanalyzer\* / vm-analysis\*). -->
+  <Target Name="StageVmDevirtAssets" AfterTargets="Build">
+    <MSBuild Projects="..\..\engines\unprotect\Vmanalyzer\vmanalyzer.csproj" Targets="Restore;Build"
+             Properties="Configuration=$(Configuration)" RemoveProperties="TargetFramework" />
+    <ItemGroup>
+      <_VmAnalyzerOutput Include="..\..\engines\unprotect\Vmanalyzer\bin\$(Configuration)\net10.0\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_VmAnalyzerOutput)" DestinationFiles="@(_VmAnalyzerOutput->'$(OutDir)vmanalyzer\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" Condition="'@(_VmAnalyzerOutput)' != ''" />
+    <!-- Stage only the static tables that are actually present. They are optional
+         data artifacts (populated from a VM-analysis run); when absent the GUI
+         still builds and the "VM Devirtualize" dialog falls back to an empty set. -->
+    <ItemGroup>
+      <_VmAnalysisArtifactPresent Include="@(_VmAnalysisArtifact)" Condition="Exists('%(Identity)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_VmAnalysisArtifactPresent)" DestinationFolder="$(OutDir)vm-analysis"
+          SkipUnchangedFiles="true" Condition="'@(_VmAnalysisArtifactPresent)' != ''" />
+  </Target>
+
+  <!-- Build the net10 csstruct (post-decompile C# structurer) in its own TF context and stage its
+       runtime next to the GUI so the "VM Devirtualize" dialog's decompile+structure step finds it
+       (csstruct\csstruct.dll), invoked via the dotnet muxer. -->
+  <Target Name="StageCsstruct" AfterTargets="Build">
+    <MSBuild Projects="..\..\engines\unprotect\Csstruct\csstruct.csproj" Targets="Restore;Build"
+             Properties="Configuration=$(Configuration)" RemoveProperties="TargetFramework" />
+    <ItemGroup>
+      <_CsstructOutput Include="..\..\engines\unprotect\Csstruct\bin\$(Configuration)\net10.0\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_CsstructOutput)" DestinationFiles="@(_CsstructOutput->'$(OutDir)csstruct\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" Condition="'@(_CsstructOutput)' != ''" />
+  </Target>
+
+  <!-- Build the x64 DIE engine host (die-scan) so its die\ folder (die.dll + Qt deps + signature db)
+       lands next to the GUI; the protector detector calls it for DIE signature detection, and the
+       "Update DIE Database" menu item refreshes its db\. die-scan routes its own output to bin\die. -->
+  <Target Name="StageDieEngine" AfterTargets="Build">
+    <MSBuild Projects="..\..\engines\analysis\die\die-scan.csproj" Targets="Restore;Build"
+             Properties="Configuration=$(Configuration)" RemoveProperties="TargetFramework" />
+  </Target>
+
+  <!-- Build the standalone NecroBit Studio orchestrator so the GUI's "NecroBit Studio" entry can
+       launch it; it routes its own output to bin\necrobitstudio. -->
+  <Target Name="StageNecroBitStudio" AfterTargets="Build">
+    <MSBuild Projects="..\..\engines\unprotect\NecroBitStudio\NecroBitStudio.csproj" Targets="Restore;Build"
+             Properties="Configuration=$(Configuration)" RemoveProperties="TargetFramework" />
+  </Target>
+
+</Project>

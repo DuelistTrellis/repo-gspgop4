@@ -1,0 +1,13 @@
+[package]
+name = "meru_core"
+description = "MeruDevTools platform core: case model, declarative pipeline orchestrator, engine registry + auto-select, content-addressed artifact store, and event bus."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../meru_abi" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

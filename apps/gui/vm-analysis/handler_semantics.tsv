@@ -1,0 +1,78 @@
+handler	mnemonic	confidence	evidence
+628055B9	add	hi	probe
+4C714851	add	hi	probe
+01092C8B	add	hi	probe
+58F5771C	sub	hi	probe
+61E70373	sub	hi	probe
+7ABA4021	mul	hi	probe
+68B502CB	mul	hi	probe
+3E825D26	mul	hi	probe
+7CD3182F	div	hi	probe
+4F6164A9	div_un	hi	probe
+302837DA	rem	hi	probe
+7DA3035B	rem_un	hi	probe
+63EF482C	and	hi	probe
+37FB47AD	or	hi	probe
+1D296931	xor	hi	probe
+510F6140	not	hi	probe
+16404FBE	neg	hi	probe
+3E37749C	shr	hi	probe
+13EA56BD	shr_un	hi	probe
+33825726	shl	hi	probe
+0B51697E	ldc.i4	hi	reader=i32+push
+631E1875	ldc.i8	hi	reader=i64+push
+35B77A4C	ldc.r4	hi	reader=f32+push
+1AEF6391	ldc.r8	hi	reader=f64+push
+68F95E06	ldnull	med	push-const,no-reader
+30DC3867	dup	hi	state=dup
+61C14933	pop	med	state=pop,no-bcl
+09A429EF	stloc	hi	List.Add->069D5E99
+0E026395	ldloc	hi	i16+List.get_Item(069D5E99)
+5D1225AC	ldarg	med	i16+List.get_Item(069D5E99)
+019C0DC2	ldloc	med	i16+List.get_Item(069D5E99)
+48DD6E73	ldfld	hi	FieldInfo.GetValue
+42133E38	ldflda	med	FieldInfo.get_IsStatic
+582844F0	stfld	hi	FieldInfo.SetValue
+5DC108FE	stfld	hi	FieldInfo.SetValue
+6C86023A	newarr	hi	Array.CreateInstance
+081B0DA6	ldelem	hi	Array.GetValue
+68B709A5	stelem	hi	Array.SetValue
+4C316D3B	ldlen	hi	Array.get_Length
+552A7503	sizeof	hi	Marshal.SizeOf
+70C53920	ldtoken	hi	Resolve*Handle
+0D5D2EC1	initobj	hi	GetFields+CreateInstance+SetValue
+359C446D	box	med	IsValueType+GetTypeCode
+6ECC2134	localloc	med	AllocHGlobal
+5F733518	call	hi	GetParameters+GetMethod
+59912189	callvirt	hi	GetBaseDefinition+BaseType
+05E21279	settype	hi	IL:24C57FF7(ResolveType)+stfld 0CBD4AC8 (constrained/declaring type for next call)
+62494ABA	newobj	med	helper=30E93152(ctor.Invoke)
+458777BD	ldstr	med	helper=6E962564(ResolveString)
+747C4FCA	isinst	med	helper=53D2452F(IsAssignableFrom)
+7D9148D8	castclass	med	helper=53D2452F(IsAssignableFrom)
+01503AC5	conv	med	reads-operand
+40FB474C	conv	med	reads-operand
+177033EE	conv	med	reads-operand
+13BF61E3	conv	med	reads-operand
+2CAA7E2D	conv	med	reads-operand
+2EE82332	conv	med	reads-operand
+3AF52AF2	conv	med	reads-operand
+6E1D1A2E	conv	med	nop/inplace
+34391492	br	hi	IL:PC(1DD4260F)=pop() computed-branch; PC==0=>return
+0A803D1F	switch	hi	reader=u8+i32*n(jump-table)
+0F7B7C03	img.ldi4	hi	IL:ReadInt32(base+pop) load-from-image
+18CE7F5D	leave	med	Stack.Clear+EH-fields
+55FF53D9	throw	hi	Stack.Pop+EH-fields
+32FE31A3	endfinally	med	EH-fields(2F4F7A79)
+62D64C81	endfilter	med	EH-field(6693209D)
+4949623B	try-region	med	GetEnumerator+EH-fields
+23F5722E	sub	hi	IL:pop2+659C51BE(bool,bool)+push (ceq/cgt/clt)
+6DBE7901	call	hi	IL:43162776(MethodBase)
+742B261D	callvirt	hi	IL:isinst MethodBase+43162776
+753901BC	conv	hi	IL:62993219(int) type-resolve
+349A00FD	conv	hi	IL:62993219(int) type-resolve
+559055E7	castclass	hi	IL:isinst Array+throw
+15CE0C85	ldmethod	hi	IL:54540F8E(ResolveMethod)+newobj 6D265FFC(MethodBase)+push (call target for 6DBE7901/742B261D)
+2B187749	rethrow	hi	IL:isinst Exception+throw
+37181F3C	cmp	hi	IL:pop2+newobj int-cell+push
+4F42020E	cmp	hi	IL:pop2+newobj int-cell+push

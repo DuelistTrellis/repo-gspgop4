@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Phase 1 (plan §11, roadmap Ф1): a WPF shell (Simple / Expert) that drives
+       the platform exclusively through the meru_host C-ABI via the managed
+       MeruClient bridge. It knows nothing about individual engines. The legacy
+       WinForms GUI (apps/gui) is left untouched so the 569/569 unprotect flow is
+       unaffected. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MeruDevTools.Gui.Wpf</RootNamespace>
+    <AssemblyName>MeruDevTools</AssemblyName>
+    <OutputPath>..\..\bin\$(Configuration)\gui-wpf\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Company>meru-dev-tools</Company>
+    <Product>MeruDevTools</Product>
+    <Description>MeruDevTools platform GUI (Simple / Expert) over the meru_host C-ABI.</Description>
+  </PropertyGroup>
+
+  <!-- MainWindow.redesign.xaml is an alternate design mock-up that declares the
+       same x:Class as MainWindow.xaml and has no code-behind; including it in the
+       build generates duplicate members. Keep it in the tree for reference but
+       exclude it from compilation. -->
+  <ItemGroup>
+    <Page Remove="MainWindow.redesign.xaml" />
+    <None Include="MainWindow.redesign.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\dotnet\Sandbox\MeruHost.csproj" />
+  </ItemGroup>
+
+  <!-- Stage the native host next to the GUI so it loads without a dev tree.
+       meru_host.dll is produced by build/build.ps1 (cargo release build) into
+       target/release; when present it is copied, otherwise the bridge's resolver
+       walks up to target/release at runtime. -->
+  <ItemGroup>
+    <None Include="..\..\target\release\meru_host.dll"
+          Condition="Exists('..\..\target\release\meru_host.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>meru_host.dll</Link>
+    </None>
+  </ItemGroup>
+
+</Project>

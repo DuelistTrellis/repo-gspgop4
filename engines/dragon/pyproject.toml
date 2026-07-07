@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meru-dragon"
+version = "2.0.0"
+description = "MeruDevTools Dragon Engine: unified VM analysis (discovery, taint, symbolic, ML)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0.0",
+    "numpy>=1.24.0",
+    "z3-solver>=4.12.0",
+    "scikit-learn>=1.3.0",
+    "joblib>=1.3.0",
+    "pyyaml>=6.0",
+    "httpx>=0.24.0",
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.0.0"]
+api = ["fastapi>=0.100.0", "uvicorn[standard]>=0.23.0"]
+triton = ["tritondse>=1.0.0"]
+frida = ["frida-tools>=12.0.0"]
+full = ["meru-dragon[ml,api,triton,frida]"]
+
+[tool.setuptools.packages.find]
+include = ["meru_dragon*", "vm_discovery*", "taint_tracking*", "symbolic_execution*", "pattern_analysis*", "anti_evasion*", "ml*", "api*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../../tests/python"]

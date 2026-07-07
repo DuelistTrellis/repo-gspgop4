@@ -1,0 +1,442 @@
+<Window x:Class="MeruDevTools.Gui.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MeruDevTools" Height="720" Width="1080"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Title bar -->
+        <Border Grid.Row="0" Background="{StaticResource Panel}" Padding="16,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Meru" FontSize="20" FontWeight="Bold" Foreground="{StaticResource Accent}" />
+                <TextBlock Text="DevTools" FontSize="20" FontWeight="Bold" />
+                <TextBlock x:Name="HostVersionText" Margin="16,4,0,0" Foreground="{StaticResource Muted}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Background="{StaticResource Bg}" BorderThickness="0" Margin="8">
+
+            <!-- ==================== SIMPLE ==================== -->
+            <TabItem Header="Simple">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="Target assembly" Foreground="{StaticResource Muted}" Margin="0,0,0,4" />
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="SimpleTargetBox" Grid.Column="0" VerticalContentAlignment="Center" />
+                        <Button x:Name="SimpleBrowseBtn" Grid.Column="1" Content="Browse…" Click="OnBrowse" />
+                        <Button x:Name="SimpleRunBtn" Grid.Column="2" Content="Analyze / Unprotect" Click="OnRunSimple" />
+                    </Grid>
+
+                    <TextBlock x:Name="SimpleStatus" Grid.Row="2" Margin="0,10,0,6"
+                               Foreground="{StaticResource Muted}" Text="Ready." />
+
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="360" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="Result" FontWeight="Bold" Margin="0,0,0,8" />
+                                <TextBlock x:Name="ResultVerdict" TextWrapping="Wrap" Margin="0,0,0,4" />
+                                <TextBlock x:Name="ResultStages" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                <TextBlock Text="Artifacts" FontWeight="Bold" Margin="0,0,0,4" />
+                                <ListBox x:Name="ArtifactsList" Height="260" Background="Transparent"
+                                         BorderThickness="0" Foreground="{StaticResource Fg}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="12">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="Log" FontWeight="Bold" Margin="0,0,0,8" />
+                                <TextBox x:Name="SimpleLog" IsReadOnly="True" TextWrapping="NoWrap"
+                                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                         FontFamily="Consolas" Background="#FF1B1C1F" />
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- ==================== EXPERT ==================== -->
+            <TabItem Header="Expert">
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="360" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: host / engines / providers (double-click a row to select it) -->
+                    <Border Grid.Column="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,8,0">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Top" x:Name="RefreshBtn" Content="Refresh host info" Click="OnRefresh"
+                                    HorizontalAlignment="Left" />
+                            <TextBlock DockPanel.Dock="Top" Text="Capabilities" FontWeight="Bold" Margin="0,10,0,4" />
+                            <TextBlock DockPanel.Dock="Top" x:Name="CapsText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" />
+                            <TextBlock DockPanel.Dock="Top" Text="Engines (double-click to add a stage)" FontWeight="Bold" Margin="0,12,0,4" />
+                            <DataGrid DockPanel.Dock="Top" x:Name="EnginesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                      Height="180" Background="Transparent" Foreground="{StaticResource Fg}"
+                                      SelectionMode="Single" MouseDoubleClick="OnEngineRowActivated"
+                                      GridLinesVisibility="Horizontal" HeadersVisibility="Column" RowBackground="Transparent">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Engine" Binding="{Binding Name}" Width="*" />
+                                    <DataGridTextColumn Header="Ring" Binding="{Binding Ring}" Width="Auto" />
+                                    <DataGridCheckBoxColumn Header="OK" Binding="{Binding Available}" Width="Auto" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock DockPanel.Dock="Top" Text="Providers (double-click to select)" FontWeight="Bold" Margin="0,12,0,4" />
+                            <DataGrid x:Name="ProvidersGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                      Background="Transparent" Foreground="{StaticResource Fg}"
+                                      SelectionMode="Single" MouseDoubleClick="OnProviderRowActivated"
+                                      GridLinesVisibility="Horizontal" HeadersVisibility="Column" RowBackground="Transparent">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Provider" Binding="{Binding Kind}" Width="*" />
+                                    <DataGridTextColumn Header="Ring" Binding="{Binding Ring}" Width="Auto" />
+                                    <DataGridCheckBoxColumn Header="OK" Binding="{Binding Available}" Width="Auto" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Right: pipeline editor + options + events -->
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="ExpertTargetBox" Grid.Column="0" VerticalContentAlignment="Center" />
+                            <Button x:Name="ExpertBrowseBtn" Grid.Column="1" Content="Browse…" Click="OnBrowse" />
+                        </Grid>
+
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8">
+                            <TextBlock Text="Engine:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                            <ComboBox x:Name="EngineCombo" Width="140" VerticalContentAlignment="Center"
+                                      SelectionChanged="OnEngineComboChanged" Margin="0,0,8,0" />
+                            <TextBlock Text="Op:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                            <ComboBox x:Name="OpCombo" Width="120" IsEditable="True" VerticalContentAlignment="Center" Margin="0,0,8,0" />
+                            <Button x:Name="AddStageBtn" Content="Add stage" Click="OnAddStage" />
+                            <Button x:Name="RemoveStageBtn" Content="Remove" Click="OnRemoveStage" />
+                            <Button x:Name="DefaultStagesBtn" Content="Default" Click="OnDefaultStages" />
+                            <Button x:Name="ClearStagesBtn" Content="Clear" Click="OnClearStages" />
+                        </StackPanel>
+
+                        <DataGrid Grid.Row="2" x:Name="StagesGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                                  Background="Transparent" Foreground="{StaticResource Fg}" RowBackground="{StaticResource Panel}"
+                                  GridLinesVisibility="All" HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Engine" Binding="{Binding Engine}" Width="*" />
+                                <DataGridTextColumn Header="Op" Binding="{Binding Op}" Width="*" />
+                                <DataGridTextColumn Header="Params (k=v;k=v)" Binding="{Binding Params}" Width="2*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8">
+                            <CheckBox x:Name="BlockNetChk" Content="Block network" IsChecked="True" Foreground="{StaticResource Fg}"
+                                      VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <CheckBox x:Name="DotnetIlChk" Content=".NET IL" Foreground="{StaticResource Fg}"
+                                      VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBlock Text="Provider:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                            <ComboBox x:Name="ProviderCombo" Width="150" VerticalContentAlignment="Center" Margin="0,0,12,0" />
+                            <Button x:Name="RunExpertBtn" Content="Run pipeline" Click="OnRunExpert" />
+                        </StackPanel>
+
+                        <Border Grid.Row="4" Background="{StaticResource Panel}" CornerRadius="6" Padding="8" Margin="0,4,0,0">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="Live events / log" FontWeight="Bold" Margin="0,0,0,4" />
+                                <TextBox x:Name="ExpertLog" IsReadOnly="True" TextWrapping="NoWrap"
+                                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                         FontFamily="Consolas" Background="#FF1B1C1F" />
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- ==================== PROVENANCE (D3) ==================== -->
+            <TabItem Header="Provenance">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="Recursive provenance: peels nested / packed layers (embedded PE, ZIP, GZIP) to a fixpoint under resource budgets (phase D3)." />
+
+                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ProvTargetBox" Grid.Column="0" VerticalContentAlignment="Center" />
+                        <Button Grid.Column="1" Content="Browse…" Click="OnBrowse" />
+                        <TextBlock Grid.Column="2" Text="max depth:" VerticalAlignment="Center" Margin="8,0,4,0" />
+                        <TextBox x:Name="ProvDepthBox" Grid.Column="2" Width="0" Visibility="Collapsed" />
+                        <Button x:Name="RunProvBtn" Grid.Column="3" Content="Unwrap" Click="OnRunProvenance" />
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="320" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="{StaticResource Panel}" CornerRadius="6" Padding="8" Margin="0,0,8,0">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top" Text="Layer tree" FontWeight="Bold" Margin="0,0,0,6" />
+                                <TreeView x:Name="ProvTree" Background="Transparent" BorderThickness="0"
+                                          Foreground="{StaticResource Fg}" />
+                            </DockPanel>
+                        </Border>
+                        <Border Grid.Column="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                            <StackPanel>
+                                <TextBlock Text="Summary" FontWeight="Bold" Margin="0,0,0,6" />
+                                <TextBlock x:Name="ProvSummary" Foreground="{StaticResource Muted}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- ==================== MBA DEOBFUSCATION (D2) ==================== -->
+            <TabItem Header="MBA">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="Mixed boolean-arithmetic deobfuscation via e-graphs / equality saturation (phase D2, Innovation I). Enter an S-expression, e.g. (+ (^ x y) (* 2 (&amp; x y)))." />
+
+                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="MbaExprBox" Grid.Column="0" VerticalContentAlignment="Center"
+                                 FontFamily="Consolas" Text="(+ (^ x y) (* 2 (&amp; x y)))" />
+                        <Button x:Name="RunMbaBtn" Grid.Column="1" Content="Simplify" Click="OnRunMba" />
+                    </Grid>
+
+                    <Border Grid.Row="2" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Simplified" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBox x:Name="MbaResult" IsReadOnly="True" FontFamily="Consolas" Background="#FF1B1C1F"
+                                     BorderThickness="0" Foreground="{StaticResource Accent}" />
+                            <TextBlock x:Name="MbaMetrics" Foreground="{StaticResource Muted}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="3" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Log" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBox x:Name="MbaLog" IsReadOnly="True" TextWrapping="NoWrap"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     FontFamily="Consolas" Background="#FF1B1C1F" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="AI">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="Neuro-symbolic AI (Singularity Sandbox v11). Local LLM proposes; e-graph + Z3/sampling verifier decides. When the LLM is offline the pipeline degrades to pure e-graph — always safe to run." />
+
+                    <Border Grid.Row="1" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Ring coverage" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBlock x:Name="AiRingCoverage" FontFamily="Consolas" Foreground="{StaticResource Accent}"
+                                       Text="3 ✓   0 ✓   −1 ✓    /    −2 detect   −3 detect    /    1,2 n/a" />
+                            <TextBlock x:Name="AiRingThreat" Foreground="{StaticResource Muted}" Margin="0,6,0,0"
+                                       Text="Ring −2/−3 threat: (not run)" />
+                        </StackPanel>
+                    </Border>
+
+                    <Grid Grid.Row="2" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="AiExprBox" Grid.Column="0" VerticalContentAlignment="Center"
+                                 FontFamily="Consolas" Text="(+ (^ x y) (* 2 (&amp; x y)))" />
+                        <Button x:Name="RunAiSimplifyBtn" Grid.Column="1" Content="Simplify" Click="OnRunAiSimplify" />
+                        <Button x:Name="RunAiDetectBtn" Grid.Column="2" Content="Detect rings" Click="OnRunAiDetectRings" />
+                    </Grid>
+
+                    <Border Grid.Row="3" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Result" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBox x:Name="AiResult" IsReadOnly="True" FontFamily="Consolas" Background="#FF1B1C1F"
+                                     BorderThickness="0" Foreground="{StaticResource Accent}" />
+                            <TextBlock x:Name="AiMetrics" Foreground="{StaticResource Muted}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="4" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Log" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBox x:Name="AiLog" IsReadOnly="True" TextWrapping="NoWrap"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     FontFamily="Consolas" Background="#FF1B1C1F" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ==================== RUNTIME UNPACK (D3.3) ==================== -->
+            <TabItem Header="Runtime Unpack">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="Reveal code that only exists at run time — with no human in the loop. Two complementary methods drive the loaded target: (A) the autonomous IL harvester materialises lazily-decrypted method bodies in the micro-emulator and walks nested layers to a fixpoint; (B) ring −1 forced unpack lets the protector self-decrypt under the VMM and lifts clean pages via EPT/W^X. (B) needs a Windows stend with VT-x + MeruKmon; it degrades gracefully when the VMM is absent." />
+
+                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="{StaticResource Muted}"
+                                   Text="Runs against the currently loaded target." />
+                        <Button x:Name="RunHarvestBtn" Grid.Column="1" Content="A · Autonomous harvest (emu)" Click="OnRunHarvest" />
+                        <Button x:Name="RunForcedUnpackBtn" Grid.Column="2" Content="B · Ring −1 forced unpack" Click="OnRunForcedUnpack" />
+                    </Grid>
+
+                    <Border Grid.Row="2" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Method A — autonomous IL harvester" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBlock x:Name="HarvestStatus" FontFamily="Consolas" Foreground="{StaticResource Accent}"
+                                       Text="(not run)" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="3" Background="{StaticResource Panel}" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="Method B — ring −1 forced unpack" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBlock x:Name="ForcedUnpackStatus" FontFamily="Consolas" Foreground="{StaticResource Accent}"
+                                       Text="(not run)" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="4" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Log" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBox x:Name="RuntimeUnpackLog" IsReadOnly="True" TextWrapping="NoWrap"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     FontFamily="Consolas" Background="#FF1B1C1F" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- ==================== TEST (run every module against a target) ==================== -->
+            <TabItem Header="Test">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,8"
+                               Text="Load an application to test, then Run all tests — every registered module is exercised against it and reported PASS / SKIP / FAIL. Execution &amp; sandbox engines are reported SKIP (the sample is never launched). A full log is written to gui\logs\." />
+
+                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TestTargetBox" Grid.Column="0" VerticalContentAlignment="Center" />
+                        <Button x:Name="TestBrowseBtn" Grid.Column="1" Content="Browse…" Click="OnBrowse" />
+                        <Button x:Name="RunTestsBtn" Grid.Column="2" Content="Run all tests" Click="OnRunAllTests" />
+                    </Grid>
+
+                    <TextBlock x:Name="TestSummary" Grid.Row="2" Margin="0,0,0,6"
+                               Foreground="{StaticResource Muted}" Text="Ready." />
+
+                    <DataGrid Grid.Row="3" x:Name="TestResultsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" Background="Transparent" Foreground="{StaticResource Fg}"
+                              RowBackground="{StaticResource Panel}" GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                              SelectionMode="Single" SelectionChanged="OnTestResultSelected" Margin="0,0,0,8">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Module" Binding="{Binding Engine}" Width="*" />
+                            <DataGridTextColumn Header="Ring" Binding="{Binding Ring}" Width="Auto" />
+                            <DataGridTextColumn Header="Op" Binding="{Binding Op}" Width="Auto" />
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="Auto" />
+                            <DataGridTextColumn Header="Time (ms)" Binding="{Binding ElapsedMs}" Width="Auto" />
+                            <DataGridTextColumn Header="Artifacts" Binding="{Binding Artifacts}" Width="Auto" />
+                            <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="2*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Border Grid.Row="4" Background="{StaticResource Panel}" CornerRadius="6" Padding="8">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="Log (select a row for its output tail)" FontWeight="Bold" Margin="0,0,0,4" />
+                            <TextBox x:Name="TestLog" IsReadOnly="True" TextWrapping="NoWrap"
+                                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                     FontFamily="Consolas" Background="#FF1B1C1F" />
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar Grid.Row="2" Background="{StaticResource Panel}" Foreground="{StaticResource Muted}">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Developer: meru_ii" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

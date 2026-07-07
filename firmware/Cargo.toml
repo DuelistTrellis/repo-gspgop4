@@ -1,0 +1,15 @@
+[package]
+name = "meru_firmware"
+version = "2.0.0"
+edition = "2021"
+description = "MeruDevTools firmware detection: ring -2 (SMM) + ring -3 (Intel ME / AMD PSP)"
+
+[dependencies]
+
+[features]
+default = []
+windows = []
+
+[lib]
+name = "meru_firmware"
+path = "me_detect/src/lib.rs"

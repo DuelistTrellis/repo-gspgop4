@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    MeruDevTools.Host — the managed P/Invoke bridge to the native meru_host cdylib
+    (plan §5 dotnet/Sandbox, §8.1). The GUI and CLI reference THIS assembly and
+    never touch engines directly (R5).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MeruDevTools.Host</RootNamespace>
+    <AssemblyName>MeruDevTools.Host</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!--
+    Copy the cargo-built native host next to the managed assembly so the default
+    DllImport search finds it. build/build.ps1 builds the Rust workspace first;
+    when present the dll is picked up here.
+  -->
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\..\target\release\meru_host.dll"
+          Condition="Exists('$(MSBuildThisFileDirectory)..\..\target\release\meru_host.dll')"
+          CopyToOutputDirectory="PreserveNewest"
+          Link="meru_host.dll" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\target\release\libmeru_host.so"
+          Condition="Exists('$(MSBuildThisFileDirectory)..\..\target\release\libmeru_host.so')"
+          CopyToOutputDirectory="PreserveNewest"
+          Link="libmeru_host.so" />
+  </ItemGroup>
+
+</Project>

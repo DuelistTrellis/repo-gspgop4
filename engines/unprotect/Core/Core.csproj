@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<Import Project="..\..\..\MeruDevToolsCommon.props" />
+
+	<PropertyGroup>
+
+		<OutputPath>..\..\..\bin\$(Configuration)\</OutputPath>
+		<OutputType>Library</OutputType>
+		<AssemblyName>MeruDevTools.Core</AssemblyName>
+		<RootNamespace>MeruDevTools.Core</RootNamespace>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+
+		<ProjectReference Include="..\De4dot\De4dot.csproj" />
+		<ProjectReference Include="..\De4dot.Blocks\De4dot.Blocks.csproj" />
+		<PackageReference Include="dnlib" Version="4.5.0" />
+		<PackageReference Include="Lib.Harmony" Version="2.4.2" />
+		<PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" Condition="'$(IsDotNetFramework)' == 'true'" />
+
+	</ItemGroup>
+
+</Project>

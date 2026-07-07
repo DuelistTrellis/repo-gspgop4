@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<Import Project="..\..\MeruDevToolsCommon.props" />
+
+	<PropertyGroup>
+
+		<Platforms>AnyCPU</Platforms>
+		<OutputPath>..\..\bin\$(Configuration)\</OutputPath>
+		<OutputType>Exe</OutputType>
+		<AssemblyName>meru-dev_tools.CLI</AssemblyName>
+		<Prefer32Bit Condition="'$(IsDotNetFramework)' == 'true'">true</Prefer32Bit>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\engines\unprotect\Core\Core.csproj" />
+	</ItemGroup>
+
+</Project>

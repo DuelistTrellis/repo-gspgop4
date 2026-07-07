@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Russian localization strings for MeruDevTools GUI -->
+
+    <!-- Window / Title Bar -->
+    <sys:String x:Key="App.Title">MeruDevTools</sys:String>
+    <sys:String x:Key="App.Subtitle">Платформа исследования защищённого ПО</sys:String>
+    <sys:String x:Key="App.Developer">Разработчик: meru_ii</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Tab.Simple">Простой</sys:String>
+    <sys:String x:Key="Tab.Expert">Эксперт</sys:String>
+    <sys:String x:Key="Tab.Timeline">Таймлайн</sys:String>
+    <sys:String x:Key="Tab.NodeGraph">Граф пайплайна</sys:String>
+
+    <!-- Simple Mode -->
+    <sys:String x:Key="Simple.TargetLabel">Целевая сборка</sys:String>
+    <sys:String x:Key="Simple.Browse">Обзор...</sys:String>
+    <sys:String x:Key="Simple.Analyze">Анализ / Снятие защиты</sys:String>
+    <sys:String x:Key="Simple.Ready">Готово.</sys:String>
+    <sys:String x:Key="Simple.Running">Запуск пайплайна по умолчанию...</sys:String>
+    <sys:String x:Key="Simple.PickTarget">Сначала выберите существующий целевой файл.</sys:String>
+    <sys:String x:Key="Simple.Result">Результат</sys:String>
+    <sys:String x:Key="Simple.Artifacts">Артефакты</sys:String>
+    <sys:String x:Key="Simple.Log">Лог</sys:String>
+    <sys:String x:Key="Simple.Verdict">Вердикт</sys:String>
+    <sys:String x:Key="Simple.Score">Оценка</sys:String>
+    <sys:String x:Key="Simple.Done">Готово</sys:String>
+
+    <!-- Expert Mode -->
+    <sys:String x:Key="Expert.Refresh">Обновить информацию о хосте</sys:String>
+    <sys:String x:Key="Expert.Capabilities">Возможности</sys:String>
+    <sys:String x:Key="Expert.Engines">Движки</sys:String>
+    <sys:String x:Key="Expert.Providers">Провайдеры</sys:String>
+    <sys:String x:Key="Expert.PipelineStages">Стадии пайплайна</sys:String>
+    <sys:String x:Key="Expert.Add">Добавить</sys:String>
+    <sys:String x:Key="Expert.Remove">Удалить</sys:String>
+    <sys:String x:Key="Expert.DefaultPipeline">Пайплайн по умолчанию</sys:String>
+    <sys:String x:Key="Expert.BlockNetwork">Блокировать сеть</sys:String>
+    <sys:String x:Key="Expert.DotNetIL">.NET IL</sys:String>
+    <sys:String x:Key="Expert.SnapshotFuzz">Снапшот-фаззинг</sys:String>
+    <sys:String x:Key="Expert.TTD">TTD</sys:String>
+    <sys:String x:Key="Expert.Emulation">Эмуляция</sys:String>
+    <sys:String x:Key="Expert.Provider">Провайдер:</sys:String>
+    <sys:String x:Key="Expert.RunPipeline">Запустить пайплайн</sys:String>
+    <sys:String x:Key="Expert.LiveEvents">События / лог</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="Grid.Engine">Движок</sys:String>
+    <sys:String x:Key="Grid.Ring">Кольцо</sys:String>
+    <sys:String x:Key="Grid.Available">ОК</sys:String>
+    <sys:String x:Key="Grid.Provider">Провайдер</sys:String>
+    <sys:String x:Key="Grid.Op">Операция</sys:String>
+    <sys:String x:Key="Grid.Params">Параметры (к=з;к=з)</sys:String>
+
+    <!-- Status -->
+    <sys:String x:Key="Status.Working">Работа...</sys:String>
+    <sys:String x:Key="Status.HostUnavailable">Хост недоступен</sys:String>
+    <sys:String x:Key="Status.RefreshFailed">Ошибка обновления</sys:String>
+
+    <!-- Timeline -->
+    <sys:String x:Key="Timeline.Title">Таймлайн анализа</sys:String>
+    <sys:String x:Key="Timeline.NoEvents">Событий пока нет</sys:String>
+
+    <!-- Node Graph -->
+    <sys:String x:Key="NodeGraph.Title">Граф пайплайна</sys:String>
+    <sys:String x:Key="NodeGraph.AddNode">Добавить узел</sys:String>
+    <sys:String x:Key="NodeGraph.RemoveNode">Удалить узел</sys:String>
+    <sys:String x:Key="NodeGraph.Connect">Соединить</sys:String>
+    <sys:String x:Key="NodeGraph.AutoLayout">Авто-раскладка</sys:String>
+
+    <!-- Hardening / Security -->
+    <sys:String x:Key="Security.RunAudit">Аудит безопасности</sys:String>
+    <sys:String x:Key="Security.AntiDetect">Проверка анти-детекта</sys:String>
+    <sys:String x:Key="Security.Passed">Пройдено</sys:String>
+    <sys:String x:Key="Security.Failed">Не пройдено</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings.Language">Язык</sys:String>
+    <sys:String x:Key="Settings.Theme">Тема</sys:String>
+    <sys:String x:Key="Settings.ThemeDark">Тёмная</sys:String>
+    <sys:String x:Key="Settings.ThemeLight">Светлая</sys:String>
+
+    <!-- Privacy Warning -->
+    <sys:String x:Key="Privacy.CloudWarning">Ваш образец будет отправлен на внешний сервис. Файл может быть сохранён и опубликован. Продолжить?</sys:String>
+    <sys:String x:Key="Privacy.CloudTitle">Предупреждение о конфиденциальности</sys:String>
+</ResourceDictionary>

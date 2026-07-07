@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Reuse the single vendored Echo (AsmResolver 6.0) under Modules/Eaz. -->
+        <ProjectReference Include="..\..\..\Eaz\deps\Echo\src\Core\Echo.Ast\Echo.Ast.csproj"/>
+        <ProjectReference Include="..\..\..\Eaz\deps\Echo\src\Platforms\Echo.Platforms.AsmResolver\Echo.Platforms.AsmResolver.csproj"/>
+        <ProjectReference Include="..\VMAttack.Core\VMAttack.Core.csproj"/>
+    </ItemGroup>
+
+</Project>

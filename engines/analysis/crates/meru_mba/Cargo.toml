@@ -1,0 +1,18 @@
+[package]
+name = "meru_mba"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+description = "MBA (mixed boolean-arithmetic) deobfuscation via e-graphs / equality saturation (v6.0 Innovation I, phase D2)."
+
+[dependencies]
+egg = "0.9"
+meru_abi = { path = "../../../../platform/crates/meru_abi" }
+meru_core = { path = "../../../../platform/crates/meru_core" }
+serde_json = { workspace = true }
+
+[lib]
+name = "meru_mba"
+path = "src/lib.rs"

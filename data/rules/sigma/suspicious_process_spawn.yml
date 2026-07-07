@@ -1,0 +1,26 @@
+title: Suspicious Child Process From Analyzed Sample
+id: 8f2a1c40-0000-4d00-9a00-merudevtools01
+status: experimental
+description: >
+  Flags common living-off-the-land child processes observed in the sandbox
+  trace of an analyzed sample. Consumed by analysis_core's Sigma matcher over
+  the normalized process-spawn trace.
+author: MeruDevTools
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+      - '\rundll32.exe'
+      - '\regsvr32.exe'
+  condition: selection
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059

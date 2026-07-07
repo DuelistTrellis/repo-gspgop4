@@ -1,0 +1,16 @@
+[package]
+name = "hypervisor"
+description = "Ring-3 hypervisor engine wrapper: detects VMM availability, proxies VMCALL commands through the ring-0 bridge, and registers as a meru_core::Engine plugin (Phase 7)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../../../../platform/crates/meru_abi" }
+meru_core = { path = "../../../../platform/crates/meru_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+ring0_bridge = { path = "../ring0_bridge" }

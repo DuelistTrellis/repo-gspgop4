@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  meru-force-includes.props - force the selected Windows Kit's km/SDK include and
+  library directories into the driver build.
+
+  Some boxes (seen on Windows 10 with a modern WDK) install the WDK MSBuild props
+  only partially: build\<ver>\WindowsDriver.common.targets is present, but the
+  per-platform build\<ver>\<plat>\WindowsKernelModeDriver\*.props that add the km
+  include path are missing -> cl fails with C1083 (ntddk.h / fltKernel.h) even
+  though the headers exist on disk. Kernel builds compile with /X, so the INCLUDE
+  environment variable is ignored; injecting the dirs as AdditionalIncludeDirectories
+  (which cl receives as /I, honoured even with /X) makes the headers resolve.
+
+  Force-imported via  msbuild /p:ForceImportAfterCppTargets=<this file>
+  with the concrete dirs supplied in $(MeruKmInc) / $(MeruKmLib).
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Classify the Windows Kit dirs as EXTERNAL headers. A normal WDK build
+       treats kit headers as external so their warnings do not count against
+       the driver's /WX; when the WDK props do not run, fltKernel.h etc. are
+       plain /W4 includes and benign header warnings (e.g. C4324 alignment
+       padding) become fatal. Marking them external restores that behaviour
+       WITHOUT relaxing /WX for the driver's own sources. -->
+  <PropertyGroup>
+    <ExternalIncludePath Condition="'$(MeruKmInc)' != ''">$(MeruKmInc);$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <ExternalWarningLevel Condition="'$(MeruKmInc)' != ''">TurnOffAllWarnings</ExternalWarningLevel>
+      <TreatWarningAsError Condition="'$(MeruKmInc)' != ''">true</TreatWarningAsError>
+      <AdditionalIncludeDirectories Condition="'$(MeruKmInc)' != ''">$(MeruKmInc);%(ClCompile.AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- The WDK kernel props normally define the target-arch macro (_AMD64_)
+           that ntdef.h requires ("No Target Architecture" / C1189) and the
+           target-version macros. When those props do not run (partial WDK
+           install) we supply them here. -->
+      <PreprocessorDefinitions Condition="'$(MeruKmDefs)' != ''">$(MeruKmDefs);%(ClCompile.PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- /kernel makes cl define _KERNEL_MODE, so km headers (wdm.h) and
+           winioctl.h agree and the user-mode DWORD structs are skipped
+           (otherwise: C4005 DEVICE_TYPE redefinition + C2061 'DWORD'). The WDK
+           toolset props normally add this; force it when they do not run. -->
+      <AdditionalOptions Condition="'$(MeruKmOpts)' != ''">%(ClCompile.AdditionalOptions) $(MeruKmOpts)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories Condition="'$(MeruKmLib)' != ''">$(MeruKmLib);%(Link.AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

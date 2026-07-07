@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\De4dotEngine.props" />
+
+  <PropertyGroup>
+    <AssemblyName>AssemblyData</AssemblyName>
+    <RootNamespace>AssemblyData</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Runtime.Remoting" Condition="'$(De4DotNetFramework)' == 'true'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\De4dot.Blocks\De4dot.Blocks.csproj" />
+    <ProjectReference Include="..\De4dot.Mdecrypt\De4dot.Mdecrypt.csproj" />
+  </ItemGroup>
+
+</Project>

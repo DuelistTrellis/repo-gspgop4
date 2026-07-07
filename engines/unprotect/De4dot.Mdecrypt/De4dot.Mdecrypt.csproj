@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\De4dotEngine.props" />
+
+  <PropertyGroup>
+    <AssemblyName>de4dot.mdecrypt</AssemblyName>
+    <RootNamespace>de4dot.mdecrypt</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\De4dot.Blocks\De4dot.Blocks.csproj" />
+  </ItemGroup>
+
+</Project>

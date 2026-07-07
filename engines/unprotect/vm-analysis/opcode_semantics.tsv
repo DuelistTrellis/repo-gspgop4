@@ -1,0 +1,257 @@
+opcode	handler	readers	dynOp	config	note	nInstr
+0	631E1875	i64	-			22
+1	4C316D3B		-			55
+2	55FF53D9		-			35
+3	58F5771C		sub	i4		64
+4	13EA56BD		shr_un	i8		40
+5	6C86023A		-			56
+6	7DA3035B		rem_un	i4		54
+7	1AEF6391	f64	-			6
+8	7CD3182F		div	i4		53
+9	2EE82332		?		threw:ArgumentOutOfRangeException	53
+10	15CE0C85		?		threw:ArgumentOutOfRangeException	30
+11	5DC108FE		-			64
+12	42133E38		-			79
+13	081B0DA6		-			96
+14	5D1225AC	i16	-			20
+15	7ABA4021		mul	i4		48
+16	1D296931		xor	i4		40
+17	747C4FCA		?		threw:ArgumentOutOfRangeException	80
+18	5F733518		-			249
+19	34391492		-			11
+20	68B709A5		-			118
+21	302837DA		rem	i4		46
+22	4F6164A9		div_un	i8		46
+23	05E21279		-			22
+24	582844F0		-			102
+25	3AF52AF2		?		threw:ArgumentOutOfRangeException	66
+26	3E37749C		shr	i4		40
+27	753901BC		?		threw:ArgumentOutOfRangeException	47
+28	61E70373		sub	i4		54
+29	6DBE7901		?		threw:ArgumentOutOfRangeException	62
+30	37181F3C		?		threw:InvalidOperationException	83
+31	40FB474C		?		threw:ArgumentOutOfRangeException	46
+32	359C446D		-			406
+33	6ECC2134		-			57
+34	68B502CB		mul	i4		58
+35	32FE31A3		-			104
+36	23F5722E		sub	i4		57
+37	16404FBE		neg_top	i4		27
+38	37FB47AD		or	i4		30
+39	458777BD		?		threw:ArgumentException	14
+40	4F42020E		?		threw:InvalidOperationException	63
+41	0E026395	i16	-			31
+42	559055E7		?		threw:InvalidOperationException	73
+43	4C714851		add	i4		55
+44	2CAA7E2D		?		threw:ArgumentOutOfRangeException	139
+45	61C14933		?		threw:InvalidOperationException	21
+46	68F95E06		clt_un	i4		18
+47	18CE7F5D		-			217
+48	0D5D2EC1		-			237
+49	70C53920		-			294
+50	7D9148D8		?		threw:ArgumentOutOfRangeException	72
+51	30DC3867		?			16
+52	0F7B7C03		-			49
+53	177033EE		?		threw:ArgumentOutOfRangeException	61
+54	552A7503	i32	-			22
+55	35B77A4C	f32	-			16
+56	62494ABA		?		threw:ArgumentOutOfRangeException	45
+57	01503AC5		?		threw:ArgumentOutOfRangeException	40
+58	09A429EF		-			94
+59	48DD6E73		-			96
+60	019C0DC2	i16	-			45
+61	63EF482C		and	i4		50
+62	742B261D		?		threw:ArgumentException	69
+63	59912189		-			307
+64	628055B9		add	i4		41
+65	13BF61E3		?		threw:ArgumentOutOfRangeException	109
+66	6E1D1A2E		?			79
+67	510F6140		not_top	i4		19
+68	3E825D26		mul	r8		76
+69	4949623B		-			79
+70	2B187749		?		threw:ArgumentException	19
+71	62D64C81		-			24
+72	01092C8B		add	i4		52
+73	349A00FD		?		threw:NullReferenceException	53
+74	0A803D1F	u8,i32,i32,i32,i32	-			404
+75	33825726		shl	i4		43
+76	0B51697E	i32	-			16
+77	302837DA		rem	i4		46
+78	13BF61E3		?		threw:ArgumentOutOfRangeException	109
+79	747C4FCA		?		threw:ArgumentOutOfRangeException	80
+80	6ECC2134		-			57
+81	05E21279		-			22
+82	30DC3867		?			16
+83	019C0DC2	i16	-			45
+84	0D5D2EC1		-			237
+85	5D1225AC	i16	-			20
+86	5D1225AC	i16	-			20
+87	4F6164A9		div_un	i8		46
+88	4F6164A9		div_un	i8		46
+89	63EF482C		and	i4		50
+90	42133E38		-			79
+91	48DD6E73		-			96
+92	35B77A4C	f32	-			16
+93	15CE0C85		?		threw:ArgumentOutOfRangeException	30
+94	2CAA7E2D		?		threw:ArgumentOutOfRangeException	139
+95	0E026395	i16	-			31
+96	7CD3182F		div	i4		53
+97	62494ABA		?		threw:ArgumentOutOfRangeException	45
+98	349A00FD		?		threw:NullReferenceException	53
+99	4C316D3B		-			55
+100	4F6164A9		div_un	i8		46
+101	2CAA7E2D		?		threw:ArgumentOutOfRangeException	139
+102	62494ABA		?		threw:ArgumentOutOfRangeException	45
+103	62494ABA		?		threw:ArgumentOutOfRangeException	45
+104	16404FBE		neg_top	i4		27
+105	7DA3035B		rem_un	i4		54
+106	13EA56BD		shr_un	i8		40
+107	37FB47AD		or	i4		30
+108	3E37749C		shr	i4		40
+109	30DC3867		?			16
+110	55FF53D9		-			35
+111	09A429EF		-			94
+112	628055B9		add	i4		41
+113	70C53920		-			294
+114	019C0DC2	i16	-			45
+115	1AEF6391	f64	-			6
+116	1AEF6391	f64	-			6
+117	01503AC5		?		threw:ArgumentOutOfRangeException	40
+118	42133E38		-			79
+119	4F6164A9		div_un	i8		46
+120	3AF52AF2		?		threw:ArgumentOutOfRangeException	66
+121	62494ABA		?		threw:ArgumentOutOfRangeException	45
+122	359C446D		-			406
+123	302837DA		rem	i4		46
+124	13EA56BD		shr_un	i8		40
+125	628055B9		add	i4		41
+126	61E70373		sub	i4		54
+127	2CAA7E2D		?		threw:ArgumentOutOfRangeException	139
+128	349A00FD		?		threw:NullReferenceException	53
+129	559055E7		?		threw:InvalidOperationException	73
+130	4C316D3B		-			55
+131	302837DA		rem	i4		46
+132	552A7503	i32	-			22
+133	349A00FD		?		threw:NullReferenceException	53
+134	37FB47AD		or	i4		30
+135	302837DA		rem	i4		46
+136	33825726		shl	i4		43
+137	55FF53D9		-			35
+138	5DC108FE		-			64
+139	3E825D26		mul	r8		76
+140	2EE82332		?		threw:ArgumentOutOfRangeException	53
+141	37FB47AD		or	i4		30
+142	15CE0C85		?		threw:ArgumentOutOfRangeException	30
+143	33825726		shl	i4		43
+144	458777BD		?		threw:ArgumentException	14
+145	2CAA7E2D		?		threw:ArgumentOutOfRangeException	139
+146	559055E7		?		threw:InvalidOperationException	73
+147	70C53920		-			294
+148	4F6164A9		div_un	i8		46
+149	559055E7		?		threw:InvalidOperationException	73
+150	55FF53D9		-			35
+151	0E026395	i16	-			31
+152	081B0DA6		-			96
+153	42133E38		-			79
+154	2EE82332		?		threw:ArgumentOutOfRangeException	53
+155	62494ABA		?		threw:ArgumentOutOfRangeException	45
+156	62494ABA		?		threw:ArgumentOutOfRangeException	45
+157	62494ABA		?		threw:ArgumentOutOfRangeException	45
+158	582844F0		-			102
+159	019C0DC2	i16	-			45
+160	4F42020E		?		threw:InvalidOperationException	63
+161	6ECC2134		-			57
+162	62494ABA		?		threw:ArgumentOutOfRangeException	45
+163	349A00FD		?		threw:NullReferenceException	53
+164	081B0DA6		-			96
+165	747C4FCA		?		threw:ArgumentOutOfRangeException	80
+166	302837DA		rem	i4		46
+167	7CD3182F		div	i4		53
+168	40FB474C		?		threw:ArgumentOutOfRangeException	46
+169	61E70373		sub	i4		54
+170	747C4FCA		?		threw:ArgumentOutOfRangeException	80
+171	35B77A4C	f32	-			16
+172	302837DA		rem	i4		46
+173	7DA3035B		rem_un	i4		54
+174	2CAA7E2D		?		threw:ArgumentOutOfRangeException	139
+175	2EE82332		?		threw:ArgumentOutOfRangeException	53
+176	61E70373		sub	i4		54
+177	59912189		-			307
+178	4C714851		add	i4		55
+179	458777BD		?		threw:ArgumentException	14
+180	631E1875	i64	-			22
+181	68F95E06		clt_un	i4		18
+182	3E825D26		mul	r8		76
+183	302837DA		rem	i4		46
+184	58F5771C		sub	i4		64
+185	0F7B7C03		-			49
+186	559055E7		?		threw:InvalidOperationException	73
+187	3E825D26		mul	r8		76
+188	4F6164A9		div_un	i8		46
+189	3E37749C		shr	i4		40
+190	458777BD		?		threw:ArgumentException	14
+191	62D64C81		-			24
+192	4C316D3B		-			55
+193	4F6164A9		div_un	i8		46
+194	359C446D		-			406
+195	3E825D26		mul	r8		76
+196	4F6164A9		div_un	i8		46
+197	559055E7		?		threw:InvalidOperationException	73
+198	15CE0C85		?		threw:ArgumentOutOfRangeException	30
+199	0E026395	i16	-			31
+200	01503AC5		?		threw:ArgumentOutOfRangeException	40
+201	302837DA		rem	i4		46
+202	631E1875	i64	-			22
+203	2B187749		?		threw:ArgumentException	19
+204	33825726		shl	i4		43
+205	62494ABA		?		threw:ArgumentOutOfRangeException	45
+206	019C0DC2	i16	-			45
+207	70C53920		-			294
+208	019C0DC2	i16	-			45
+209	2EE82332		?		threw:ArgumentOutOfRangeException	53
+210	37FB47AD		or	i4		30
+211	6C86023A		-			56
+212	559055E7		?		threw:InvalidOperationException	73
+213	3AF52AF2		?		threw:ArgumentOutOfRangeException	66
+214	582844F0		-			102
+215	6E1D1A2E		?			79
+216	302837DA		rem	i4		46
+217	302837DA		rem	i4		46
+218	349A00FD		?		threw:NullReferenceException	53
+219	1AEF6391	f64	-			6
+220	458777BD		?		threw:ArgumentException	14
+221	37181F3C		?		threw:InvalidOperationException	83
+222	58F5771C		sub	i4		64
+223	2EE82332		?		threw:ArgumentOutOfRangeException	53
+224	05E21279		-			22
+225	458777BD		?		threw:ArgumentException	14
+226	458777BD		?		threw:ArgumentException	14
+227	359C446D		-			406
+228	559055E7		?		threw:InvalidOperationException	73
+229	552A7503	i32	-			22
+230	37FB47AD		or	i4		30
+231	458777BD		?		threw:ArgumentException	14
+232	0E026395	i16	-			31
+233	7DA3035B		rem_un	i4		54
+234	6ECC2134		-			57
+235	6C86023A		-			56
+236	359C446D		-			406
+237	48DD6E73		-			96
+238	4F6164A9		div_un	i8		46
+239	2EE82332		?		threw:ArgumentOutOfRangeException	53
+240	302837DA		rem	i4		46
+241	13EA56BD		shr_un	i8		40
+242	15CE0C85		?		threw:ArgumentOutOfRangeException	30
+243	0E026395	i16	-			31
+244	3E37749C		shr	i4		40
+245	2B187749		?		threw:ArgumentException	19
+246	4C316D3B		-			55
+247	42133E38		-			79
+248	23F5722E		sub	i4		57
+249	0F7B7C03		-			49
+250	62494ABA		?		threw:ArgumentOutOfRangeException	45
+251	0A803D1F	u8,i32,i32,i32,i32	-			404
+252	16404FBE		neg_top	i4		27
+253	349A00FD		?		threw:NullReferenceException	53
+254	3E37749C		shr	i4		40
+255	40FB474C		?		threw:ArgumentOutOfRangeException	46

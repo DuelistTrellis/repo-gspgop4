@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\De4dotEngine.props" />
+
+  <PropertyGroup>
+    <AssemblyName>de4dot.blocks</AssemblyName>
+    <RootNamespace>de4dot.blocks</RootNamespace>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="dnlib" Version="$(DnlibVersion)" />
+  </ItemGroup>
+
+</Project>

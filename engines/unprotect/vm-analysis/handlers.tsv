@@ -1,0 +1,116 @@
+token	name	nInstr	readers	arithIl	bclCalls	localCalls	fieldOps
+0x06000E0A	.ctor	6558		subx164,addx185,orx87,xorx223,andx182,shr.unx90,rem.unx98,mulx81,shlx97,div.unx97	Type::GetTypeFromHandle,Type::get_Module,Stack`1::.ctor,List`1::.ctor,Marshal::GetHINSTANCE	631E1875,4C316D3B,55FF53D9,58F5771C,13EA56BD,6C86023A,7DA3035B,1AEF6391,7CD3182F,2EE82332,15CE0C85,5DC108FE,42133E38,081B0DA6,5D1225AC,7ABA4021,1D296931,747C4FCA,5F733518,34391492,68B709A5,302837DA,4F6164A9,05E21279,582844F0,3AF52AF2,3E37749C,753901BC,61E70373,6DBE7901,37181F3C,40FB474C,359C446D,6ECC2134,68B502CB,32FE31A3,23F5722E,16404FBE,37FB47AD,458777BD,4F42020E,0E026395,559055E7,4C714851,2CAA7E2D,61C14933,68F95E06,18CE7F5D,0D5D2EC1,70C53920,7D9148D8,30DC3867,0F7B7C03,177033EE,552A7503,35B77A4C,62494ABA,01503AC5,09A429EF,48DD6E73,019C0DC2,63EF482C,742B261D,59912189,628055B9,13BF61E3,6E1D1A2E,510F6140,3E825D26,4949623B,2B187749,62D64C81,01092C8B,349A00FD,0A803D1F,33825726,0B51697E	st:76692046,st:115765D8,st:29D732C9,st:069D5E99,st:1A8E4AA6,st:3F687F34,st:1E053DA1,st:6A2942C0,ld:115765D8,st:56274CF4,ld:76692046x256
+0x06000E0B	7EC52ACC	26		and,shl,xor,div.un,sub	Stack`1::Push		ld:29D732C9
+0x06000E0C	1E13755B	4			Stack`1::Pop		ld:29D732C9
+0x06000E0D	569E4E2F	6			Stack`1::Peek		ld:29D732C9
+0x06000E0E	635C0666	35		conv.i8,addx2,div.un,and,xorx2,shl	Marshal::ReadByte		ld:56274CF4,ld:1DD4260Fx2,st:1DD4260F
+0x06000E0F	3306739C	43		addx3,conv.i8,and,xorx2,rem.un,orx2	Marshal::ReadInt16		ld:56274CF4,ld:1DD4260Fx2,st:1DD4260F
+0x06000E10	07691083	53		andx2,shl,orx2,conv.i8,addx4,mulx2,rem.un	Marshal::ReadInt32		ld:56274CF4,ld:1DD4260Fx2,st:1DD4260F
+0x06000E11	18210734	31		conv.i8,shl,addx2,xor,sub,and	Marshal::ReadInt64		ld:56274CF4,ld:1DD4260Fx2,st:1DD4260F
+0x06000E12	1C261AFE	6	i32		BitConverter::GetBytes,BitConverter::ToSingle		
+0x06000E13	78DB55C3	14	i64	addx2	BitConverter::GetBytes,BitConverter::ToDouble		
+0x06000E14	0A803D1F	404	u8,i32,i32,i32,i32	xorx18,mulx10,addx13,div.unx2,orx7,andx8,subx10,shlx3,rem.unx3,shr.unx2	List`1::get_Item,List`1::get_Count,List`1::Insert,List`1::Add		ld:1A8E4AA6x6
+0x06000E15	592D35F2	384		mulx7,div.unx5,addx12,xorx21,rem.unx6,subx14,orx5,andx6,shl,shr.unx6			
+0x06000E16	66C930FF	959		rem.unx7,mulx11,andx30,shr.unx17,subx11,div.unx12,orx9,addx38,shlx15,xorx30,add.ovf.unx4,add.ovfx4,castclassx4		592D35F2	
+0x06000E17	659C51BE	961		andx24,shlx15,mulx19,xorx34,subx22,rem.unx14,shr.unx15,sub.ovf.unx4,div.unx6,sub.ovfx4,addx19,orx7,castclassx4		592D35F2	
+0x06000E18	645E0899	518		mulx21,shr.unx6,orx12,subx7,addx8,xorx14,rem.unx4,mul.ovf.unx2,shlx10,div.unx4,mul.ovfx2,andx10,conv.r8		592D35F2	
+0x06000E19	24022428	311		rem.unx5,subx4,xorx4,addx10,div.unx6,shlx4,andx10,shr.unx7,divx4,orx3,mulx3		592D35F2	
+0x06000E1A	2C873924	171		andx5,shlx7,addx3,subx5,xorx3,div.un,rem.unx3,mulx2,remx2,orx2,shr.unx2			
+0x06000E1B	21907F2E	152		andx5,shr.unx2,div.unx6,subx5,rem.unx2,addx2,or,mul,xorx6		592D35F2	
+0x06000E1C	1C9E70A1	178		andx8,shr.unx4,subx5,addx5,xor,mulx4,orx4,rem.unx2,div.un,shlx2		592D35F2	
+0x06000E1D	42142DFB	142		xorx9,subx3,andx5,shr.un,div.un,shlx2,mulx3,add,or		592D35F2	
+0x06000E1E	2F7469B0	484		rem.unx6,addx13,xorx22,andx12,subx9,shr.unx5,orx4,div.unx7,shlx7,mulx10			
+0x06000E1F	1478075B	66		or,rem.un,sub,xorx2,mulx2,shl,notx2,addx2			
+0x06000E20	15F031A7	112		addx3,andx4,shlx3,xorx3,subx3,negx4,rem.un,shr.unx3,div.un			
+0x06000E21	508B0471	213		div.un,subx4,addx5,andx13,xorx8,shlx2,shr.unx5,mulx2,rem.unx3,shrx2,orx4			
+0x06000E22	42F914E5	100		mulx2,subx3,xorx5,andx6,shlx4,div.un,shr.un,rem.un			
+0x06000E23	62052FAC	931		isinstx2,shr.unx14,andx26,addx22,shlx14,rem.unx12,xorx26,orx10,mulx17,div.unx13,castclassx5,subx8,unbox.anyx2,conv.u	Type::get_IsEnum,Enum::ToObject,Activator::CreateInstance,Type::GetTypeCode,Convert::ToBoolean,Convert::ToChar,Convert::ToSByte,Convert::ToByte,Convert::ToInt16,Convert::ToUInt16,Convert::ToInt32,Convert::ToUInt32,Convert::ToInt64,Convert::ToUInt64,Convert::ToSingle,Convert::ToDouble,Type::GetTypeFromHandle,Type::get_IsValueType,Type::get_IsArray,Type::get_IsPointer		
+0x06000E24	6E962564	107		shr.unx4,xor,or,andx3,shl,div.unx2,castclass,mulx3,sub	Dictionary`2::TryGetValue,Module::ResolveString		ld:10880CB8x3,ld:115765D8
+0x06000E25	24C57FF7	99		andx3,shr.un,xor,shlx2,rem.unx2,addx2,orx2,mul,castclass	Dictionary`2::TryGetValue,Module::ResolveType		ld:10880CB8x3,ld:115765D8
+0x06000E26	54540F8E	90		and,shl,addx2,xorx3,or,rem.unx2,castclass,div.un,shr.un,sub	Dictionary`2::TryGetValue,Module::ResolveMethod		ld:10880CB8x3,ld:115765D8
+0x06000E27	365C7430	90		add,shl,castclass,orx2,andx3,shr.unx2,xor,mulx2,rem.un	Dictionary`2::TryGetValue,Module::ResolveField		ld:10880CB8x3,ld:115765D8
+0x06000E28	30E93152	274		rem.unx4,addx9,andx5,shlx7,xorx4,mulx5,shr.unx4,conv.i4x2,orx4,subx6,div.unx3,castclass	MethodBase::GetParameters,ConstructorInfo::Invoke	1E13755B,62052FAC	
+0x06000E29	00CF02DC	186		addx7,xorx9,shlx2,andx4,div.unx2,subx3,cgt.un,box,rem.un,mulx2,or	Type::get_IsGenericType,Type::GetGenericTypeDefinition,Type::GetTypeFromHandle,Activator::CreateInstance		
+0x06000E2A	43162776	1104		isinst,andx27,shlx13,shr.unx16,conv.i4x7,xorx32,addx40,subx19,mulx15,rem.unx14,div.unx12,orx11	MethodBase::GetParameters,MethodBase::get_IsStatic,MethodBase::get_IsConstructor,Type::get_IsValueType,Activator::CreateInstance,MethodBase::get_IsVirtual,MethodBase::get_IsFinal,Dictionary`2::TryGetValue,MethodInfo::get_ReturnType,Type::GetTypeFromHandle,Type::get_Module,MethodBase::Invoke	1E13755B,62052FAC,00CF02DC	ld:1A4F63C5x3
+0x06000E2B	62993219	419	i16,i32,i32	xorx14,andx12,shr.unx4,addx10,conv.u2,subx6,rem.unx8,mulx7,orx6,shlx3,div.unx3	Type::GetTypeFromHandle	1E13755B,24C57FF7,62052FAC,.ctor,2A74635D	ld:1DD4260Fx2,st:1DD4260Fx2
+0x06000E2C	53D2452F	68		add,sub,rem.un,shl,mul,div.un,andx2,or,xorx3	Type::IsAssignableFrom		
+0x06000E2D	17F06BD3	586		subx18,andx18,shr.unx11,mulx8,addx12,rem.unx7,orx8,xorx16,div.unx7,shlx5	Stack`1::Clear,Stack`1::Peek,List`1::IndexOf,List`1::get_Item,Type::IsSubclassOf,Stack`1::Pop,Stack`1::Push,List`1::get_Count,Stack`1::get_Count	24C57FF7	ld:29D732C9x3,ld:1E053DA1x4,ld:2F4F7A79x3,st:6693209D,ld:3F687F34x4,st:2F4F7A79x2,ld:6693209Dx2,st:1DD4260Fx3
+0x06000E2E	09A429EF	94		xorx3,orx3,shl,shr.un,addx2,andx3,rem.un,subx2	List`1::Add	1E13755B,24C57FF7,62052FAC	ld:069D5E99
+0x06000E2F	4949623B	79		rem.un,sub,div.unx3,xor,andx2,or,add	List`1::GetEnumerator,Stack`1::Push	1E13755B	ld:1A8E4AA6,ld:3F687F34
+0x06000E30	0B51697E	16	i32	mul,xor		7EC52ACC	
+0x06000E31	631E1875	22	i64	and,xor		7EC52ACC	
+0x06000E32	35B77A4C	16	f32	rem.un,shl		7EC52ACC	
+0x06000E33	1AEF6391	6	f64			7EC52ACC	
+0x06000E34	68F95E06	18		sub,rem.un		7EC52ACC	
+0x06000E35	458777BD	14				1E13755B,6E962564,7EC52ACC	
+0x06000E36	30DC3867	16		div.un,or		569E4E2F,7EC52ACC	
+0x06000E37	628055B9	41		sub,mul,xorx4,or		1E13755B,66C930FF,7EC52ACC	
+0x06000E38	4C714851	55		mulx2,andx2,shr.un,shl,sub,xorx2,addx2		1E13755B,66C930FF,7EC52ACC	
+0x06000E39	01092C8B	52		div.unx2,xorx3,addx2,or,mul		1E13755B,66C930FF,7EC52ACC	
+0x06000E3A	58F5771C	64		and,rem.unx2,addx4,sub,shr.un,or,xorx2		1E13755B,659C51BE,7EC52ACC	
+0x06000E3B	61E70373	54		addx2,div.un,rem.un,andx2,shr.unx2,xorx2		1E13755B,659C51BE,7EC52ACC	
+0x06000E3C	23F5722E	57		orx2,shr.un,andx3,div.un,shl,sub,xorx2		1E13755B,659C51BE,7EC52ACC	
+0x06000E3D	7ABA4021	48		shlx2,sub,rem.un,or,xorx2,shr.un		1E13755B,645E0899,7EC52ACC	
+0x06000E3E	68B502CB	58		andx3,shr.unx3,xorx3,rem.unx2,add		1E13755B,645E0899,7EC52ACC	
+0x06000E3F	3E825D26	76		andx7,shr.unx4,shlx2,or,add,subx2,xor		1E13755B,645E0899,7EC52ACC	
+0x06000E40	7CD3182F	53		sub,orx2,mul,rem.un,add,shl,xorx2		1E13755B,24022428,7EC52ACC	
+0x06000E41	4F6164A9	46		rem.unx2,addx2,xor,and,shl		1E13755B,24022428,7EC52ACC	
+0x06000E42	302837DA	46		shl,andx2,shr.unx3,add,mul,xor		1E13755B,2C873924,7EC52ACC	
+0x06000E43	7DA3035B	54		rem.un,shr.un,addx3,div.un,and,shl,sub		1E13755B,2C873924,7EC52ACC	
+0x06000E44	63EF482C	50		subx2,xorx2,addx3,rem.un		1E13755B,42142DFB,7EC52ACC	
+0x06000E45	37FB47AD	30		div.unx2,rem.un		1E13755B,1C9E70A1,7EC52ACC	
+0x06000E46	1D296931	40		and,shl,add,xorx2,sub		1E13755B,21907F2E,7EC52ACC	
+0x06000E47	510F6140	19		and,rem.un		1E13755B,1478075B,7EC52ACC	
+0x06000E48	16404FBE	27		mul,add,div.un,xor		1E13755B,15F031A7,7EC52ACC	
+0x06000E49	3E37749C	40		xorx2,shr.unx2,rem.un		1E13755B,508B0471,7EC52ACC	
+0x06000E4A	13EA56BD	40		mulx3,and,shl,div.un,xor		1E13755B,508B0471,7EC52ACC	
+0x06000E4B	33825726	43		xor,mul,and,shl,sub,or		1E13755B,42F914E5,7EC52ACC	
+0x06000E4C	01503AC5	40		rem.unx2,xor,and,div.unx2		1E13755B,24C57FF7,62052FAC,7EC52ACC	
+0x06000E4D	40FB474C	46		rem.unx2,sub,shlx2,and,shr.un		1E13755B,24C57FF7,62052FAC,7EC52ACC	
+0x06000E4E	177033EE	61		div.un,andx2,or,add,xor,shlx3,rem.un		1E13755B,24C57FF7,62052FAC,7EC52ACC	
+0x06000E4F	552A7503	22	i32	rem.un,and	Marshal::SizeOf	24C57FF7,7EC52ACC	
+0x06000E50	13BF61E3	109		addx2,mul,sub,andx5,shr.un,rem.unx3,isinst,div.unx2,xor		1E13755B,24C57FF7,62052FAC,7EC52ACC	
+0x06000E51	48DD6E73	96		addx2,andx2,rem.unx4,div.un,mul,shl,or,xorx2,sub	FieldInfo::get_IsStatic,FieldInfo::GetValue,FieldInfo::get_FieldType	1E13755B,365C7430,62052FAC,7EC52ACC	
+0x06000E52	42133E38	79		div.unx2,shlx3,sub,andx3,or,add,xor,shr.un	FieldInfo::get_IsStatic	1E13755B,365C7430,7EC52ACC	
+0x06000E53	582844F0	102		andx4,mulx2,shlx2,orx3,xorx3,shr.un,div.un,sub	FieldInfo::get_IsStatic,FieldInfo::get_FieldType,FieldInfo::SetValue	1E13755B,365C7430,62052FAC	
+0x06000E54	5DC108FE	64		mulx2,andx3,shl,rem.un,shr.unx2,addx2	FieldInfo::get_FieldType,FieldInfo::SetValue	1E13755B,365C7430,62052FAC	
+0x06000E55	2CAA7E2D	139		rem.unx3,xorx2,div.unx3,subx3,orx3,shlx2,addx3,isinst,mul,shr.un,and		1E13755B,24C57FF7,62052FAC	
+0x06000E56	0E026395	31	i16	mul,xor,div.un,add,conv.u2	List`1::get_Item	7EC52ACC	ld:069D5E99
+0x06000E57	5D1225AC	20	i16	conv.u2,xor,and	List`1::get_Item	7EC52ACC	ld:069D5E99
+0x06000E58	019C0DC2	45	i16	shr.un,conv.u2,add,and,mul,shl,div.un	List`1::get_Item	1E13755B,62052FAC	ld:069D5E99
+0x06000E59	05E21279	22		shr.un,div.un,rem.un		1E13755B,24C57FF7	st:0CBD4AC8
+0x06000E5A	6DBE7901	62		xorx3,andx2,shlx3,addx2,div.un		1E13755B,54540F8E,43162776,7EC52ACC	
+0x06000E5B	5F733518	249		andx8,shr.unx2,addx11,subx8,rem.un,xorx9,shlx3,conv.i4x2,mulx2,div.un,or	MethodBase::GetParameters,Type::GetMethod	1E13755B,54540F8E,43162776,7EC52ACC	ld:0CBD4AC8x2,st:0CBD4AC8
+0x06000E5C	742B261D	69		or,xorx3,isinst,andx2,addx3,shr.un,mulx2		1E13755B,43162776,7EC52ACC	
+0x06000E5D	753901BC	47		and,shr.un,rem.un,sub,mulx2,addx2,or		1E13755B,62993219,7EC52ACC	
+0x06000E5E	349A00FD	53		subx2,rem.unx2,and,shl,or,add,xor		1E13755B,62993219,7EC52ACC	
+0x06000E5F	62494ABA	45		mul,or,add,div.un,xor,and		1E13755B,54540F8E,30E93152,7EC52ACC	
+0x06000E60	0D5D2EC1	237		subx4,orx5,andx5,mulx3,rem.unx4,shr.unx3,addx6,shlx4,div.unx3,xorx8,conv.i4	Type::get_IsGenericType,Type::GetGenericTypeDefinition,Type::GetTypeFromHandle,Type::get_IsValueType,Type::GetFields,FieldInfo::get_FieldType,Activator::CreateInstance,FieldInfo::SetValue	1E13755B,24C57FF7	
+0x06000E61	37181F3C	83		mulx3,sub,xorx2,div.un,or,andx3,shl,shr.unx2,addx2		1E13755B,2F7469B0,7EC52ACC	
+0x06000E62	4F42020E	63		subx3,xorx4,mulx2,div.un		1E13755B,2F7469B0,7EC52ACC	
+0x06000E63	6C86023A	56		andx4,shlx3,shr.un,xor,or	Array::CreateInstance	1E13755B,24C57FF7,7EC52ACC	
+0x06000E64	68B709A5	118		orx4,sub,andx4,rem.un,add,mul,isinst,div.unx3,shr.unx2,xor,shl	Type::GetElementType,Array::SetValue	1E13755B,24C57FF7,62052FAC	
+0x06000E65	081B0DA6	96		div.un,andx5,rem.unx4,sub,mulx3,add,isinst,shr.un,shl	Array::GetValue	1E13755B,24C57FF7,62052FAC,7EC52ACC	
+0x06000E66	4C316D3B	55		mulx2,isinst,orx2,addx2,shl,and	Array::get_Length	1E13755B,7EC52ACC	
+0x06000E67	559055E7	73		andx5,shlx2,div.un,isinst,shr.unx3,sub,mul,or,xor		1E13755B,7EC52ACC	
+0x06000E68	15CE0C85	30		add,xorx2,and		1E13755B,54540F8E,7EC52ACC	
+0x06000E69	59912189	307		xorx11,mulx4,or,addx10,rem.unx4,subx4,andx10,shlx5,shr.unx5,conv.i4x2,div.unx3	MethodBase::GetParameters,Type::GetMethod,MethodInfo::GetBaseDefinition,Type::get_BaseType	1E13755B,54540F8E,7EC52ACC	
+0x06000E6A	34391492	11				1E13755B	st:1DD4260F
+0x06000E6B	61C14933	21		add,and,or		1E13755B	
+0x06000E6C	18CE7F5D	217		subx5,andx7,shlx2,shr.unx2,addx5,xorx12,mulx3,div.un,rem.un	Stack`1::Push,Stack`1::Pop,List`1::get_Count,List`1::get_Item,Stack`1::get_Count,Stack`1::Peek,Stack`1::Clear	1E13755B	ld:1E053DA1x3,ld:3F687F34x3,st:6693209D,ld:29D732C9,st:1DD4260F
+0x06000E6D	55FF53D9	35		xor,rem.unx2,sub	Stack`1::Pop	17F06BD3	ld:6693209Dx2,ld:1E053DA1,st:1DD4260F
+0x06000E6E	32FE31A3	104		andx5,xor,mul,div.unx2,shr.unx3,or,shlx2,rem.unx2,subx2	Stack`1::Pop,Stack`1::Push	1E13755B,17F06BD3	ld:3F687F34,ld:29D732C9,ld:6693209Dx2,ld:2F4F7A79,st:1DD4260F,st:2F4F7A79
+0x06000E6F	2EE82332	53		andx2,div.un,or,add,rem.un,shl,xor		1E13755B,24C57FF7,62052FAC,7EC52ACC	
+0x06000E70	3AF52AF2	66		add,div.unx2,andx2,shl,rem.unx2,mulx3,or		1E13755B,24C57FF7,62052FAC,7EC52ACC	
+0x06000E71	359C446D	406		addx8,orx7,andx11,mulx7,xorx3,shr.unx7,rem.unx10,shlx4,div.unx5,subx10,unbox.anyx12	Type::get_IsValueType,Type::GetTypeCode	1E13755B,24C57FF7,7EC52ACC	
+0x06000E72	0F7B7C03	49		div.unx3,shr.un,xorx3,conv.u8,add,and,shl	Marshal::ReadInt32	1E13755B,7EC52ACC	ld:56274CF4
+0x06000E73	70C53920	294		addx11,shr,xorx8,andx5,shlx2,subx8,rem.unx6,mulx2,div.unx4,orx3,shr.unx3,boxx5	ModuleHandle::ResolveFieldHandle,ModuleHandle::ResolveTypeHandle,ModuleHandle::ResolveMethodHandle	1E13755B,7EC52ACC	ld:115765D8x5
+0x06000E74	2B187749	19		isinst,div.un,shl		1E13755B	
+0x06000E75	62D64C81	24		and,shl			ld:6693209Dx2
+0x06000E76	747C4FCA	80		sub,andx4,shl,rem.un,shr.unx3,div.un,or,xor,mul		1E13755B,24C57FF7,53D2452F,7EC52ACC	
+0x06000E77	7D9148D8	72		mul,xorx2,andx2,shr.unx3,addx2,sub		1E13755B,24C57FF7,53D2452F,7EC52ACC	
+0x06000E78	6E1D1A2E	79		and,shr.un,isinst,rem.unx3,xorx2,div.un,mul,add,shl,or		1E13755B,7EC52ACC	
+0x06000E79	6ECC2134	57		andx2,shlx2,rem.un,or,addx2,mul	Marshal::AllocHGlobal,List`1::Add,Type::GetTypeFromHandle	1E13755B,7EC52ACC	ld:6A2942C0
+0x06000E7A	09226415	45		mul,sub,add,or	List`1::GetEnumerator,Marshal::FreeHGlobal		ld:6A2942C0
+0x06000E7B	2A74635D	106	u8	mulx2,subx2,addx6,rem.unx2,shl,shr.un	7964425D::Invoke	7EC52ACC,17F06BD3,1E13755B,09226415	st:1DD4260F,ld:76692046,ld:1DD4260F
+0x06000E7C	.cctor	5					st:10880CB8,st:1A4F63C5

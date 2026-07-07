@@ -1,0 +1,54 @@
+# MeruDevTools — host Rust workspace (ring 3 / platform / engines).
+#
+# Binary, target-specific crates that cannot build for the host triple live OUTSIDE
+# this workspace so `cargo build` at the repo root always stays green (plan D33):
+#   - engines/sandbox/crates/ring_minus1   (no_std VT-x/AMD-V VMM, custom target-spec)
+# Those are built by build/build.ps1 with their own toolchain (nightly + target json).
+[workspace]
+resolver = "2"
+exclude = ["engines/sandbox/crates/ring_minus1"]
+members = [
+    "platform/crates/meru_abi",
+    "platform/crates/meru_core",
+    "platform/crates/meru_host",
+    "engines/sandbox/crates/sandbox_core",
+    "engines/sandbox/crates/ring0_bridge",
+    "engines/agent/crates/agent_core",
+    "engines/agent/crates/clr_unwrap",
+    "engines/analysis/crates/analysis_core",
+    "engines/analysis/crates/static_triage",
+    "engines/analysis/crates/meru_mba",
+    "engines/analysis/crates/meru_ai",
+    "engines/analysis/crates/provenance_core",
+    "engines/sandbox/crates/hypervisor",
+    "engines/sandbox/crates/snapshot_fuzz",
+    "engines/emu/crates/emu_core",
+    "engines/sandbox/crates/cloud_providers",
+    "engines/sandbox/crates/ring_minus2",
+    "platform/crates/meru_hardening",
+    "platform/crates/meru_i18n",
+    "firmware",
+    "tests/e2e",
+    "tools/meru_bundler",
+    "tools/meru_scan",
+    "tools/meru_selftest",
+]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["meru-dev-tools"]
+rust-version = "1.85"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "time", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart", "stream"] }
+flate2 = "1.0"
+
+[profile.release]
+opt-level = 2
+lto = "thin"

@@ -1,0 +1,22 @@
+<Project>
+
+  <!-- Shared settings for the vendored de4dotEx engine (de4dot.code / .blocks / .mdecrypt / AssemblyData).
+       Original de4dot.* namespaces are preserved; only build settings are adapted to this solution
+       (multi-target net48;net10, dnlib pinned to 4.5.0, no strong-name signing). -->
+  <PropertyGroup>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
+    <TargetFramework Condition="'$(TargetFrameworks)' == ''">net10.0</TargetFramework>
+    <De4DotNetFramework>false</De4DotNetFramework>
+    <De4DotNetFramework Condition="$(TargetFramework.StartsWith('net4'))">true</De4DotNetFramework>
+    <De4DotNetCore Condition="!$(TargetFramework.StartsWith('net4'))">true</De4DotNetCore>
+    <LangVersion>latest</LangVersion>
+    <DnlibVersion>4.5.0</DnlibVersion>
+    <OutputPath>..\..\bin\$(Configuration)\</OutputPath>
+    <SignAssembly>false</SignAssembly>
+    <DebugType>embedded</DebugType>
+    <NoWarn>$(NoWarn);SYSLIB0011;CA2200;CS0649;CS0618;CS0612;NU1701</NoWarn>
+    <Description>Vendored de4dotEx engine</Description>
+    <Company>meru-dev-tools</Company>
+  </PropertyGroup>
+
+</Project>

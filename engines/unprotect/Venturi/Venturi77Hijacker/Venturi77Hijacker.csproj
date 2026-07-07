@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Venturi77Hijacker</RootNamespace>
+    <!-- Renamed by scope: patches VM call handlers (KoiVM/EazVM/AgileVM). -->
+    <AssemblyName>VmCallHijacker</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RollForward>Major</RollForward>
+    <!-- Isolated output (dnlib 4.5 + Newtonsoft); avoids clashing with the shared bin engines. -->
+    <OutputPath>..\..\..\..\bin\$(Configuration)\venturi\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="dnlib" Version="4.5.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Venturi77CallHijacker\Venturi77CallHijacker.csproj" />
+  </ItemGroup>
+
+</Project>

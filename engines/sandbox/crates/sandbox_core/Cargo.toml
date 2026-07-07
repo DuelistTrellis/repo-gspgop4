@@ -1,0 +1,22 @@
+[package]
+name = "sandbox_core"
+description = "Sandbox engine: concrete providers (WindowsSandbox, SandboxiePlus, KernelMonitor, Hypervisor) exposed to the platform core as engines. Phase 0 provides descriptors + Process fallback; richer providers land in Phase 2/6/7."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../../../../platform/crates/meru_abi" }
+meru_core = { path = "../../../../platform/crates/meru_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+hypervisor = { path = "../hypervisor" }
+snapshot_fuzz = { path = "../snapshot_fuzz" }
+cloud_providers = { path = "../cloud_providers" }
+emu_core = { path = "../../../emu/crates/emu_core" }
+
+# The ring-0 driver client is Windows-only; the KernelMonitor engine self-detects
+# and reports available=false when the driver device is absent.
+[target.'cfg(windows)'.dependencies]
+ring0_bridge = { path = "../ring0_bridge" }

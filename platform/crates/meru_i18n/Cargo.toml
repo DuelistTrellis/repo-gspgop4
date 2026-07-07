@@ -1,0 +1,11 @@
+[package]
+name = "meru_i18n"
+description = "Phase 12: internationalisation support for MeruDevTools — compile-time string tables for ru/de/en, used by CLI and the C-ABI host bridge."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

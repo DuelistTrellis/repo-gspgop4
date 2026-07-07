@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- German localization strings for MeruDevTools GUI -->
+
+    <!-- Window / Title Bar -->
+    <sys:String x:Key="App.Title">MeruDevTools</sys:String>
+    <sys:String x:Key="App.Subtitle">Forschungsplattform fuer geschuetzte Software</sys:String>
+    <sys:String x:Key="App.Developer">Entwickler: meru_ii</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Tab.Simple">Einfach</sys:String>
+    <sys:String x:Key="Tab.Expert">Experte</sys:String>
+    <sys:String x:Key="Tab.Timeline">Zeitachse</sys:String>
+    <sys:String x:Key="Tab.NodeGraph">Pipeline-Graph</sys:String>
+
+    <!-- Simple Mode -->
+    <sys:String x:Key="Simple.TargetLabel">Ziel-Assembly</sys:String>
+    <sys:String x:Key="Simple.Browse">Durchsuchen...</sys:String>
+    <sys:String x:Key="Simple.Analyze">Analysieren / Entschuetzen</sys:String>
+    <sys:String x:Key="Simple.Ready">Bereit.</sys:String>
+    <sys:String x:Key="Simple.Running">Standard-Pipeline wird ausgefuehrt...</sys:String>
+    <sys:String x:Key="Simple.PickTarget">Waehlen Sie zuerst eine vorhandene Zieldatei aus.</sys:String>
+    <sys:String x:Key="Simple.Result">Ergebnis</sys:String>
+    <sys:String x:Key="Simple.Artifacts">Artefakte</sys:String>
+    <sys:String x:Key="Simple.Log">Protokoll</sys:String>
+    <sys:String x:Key="Simple.Verdict">Urteil</sys:String>
+    <sys:String x:Key="Simple.Score">Bewertung</sys:String>
+    <sys:String x:Key="Simple.Done">Fertig</sys:String>
+
+    <!-- Expert Mode -->
+    <sys:String x:Key="Expert.Refresh">Host-Info aktualisieren</sys:String>
+    <sys:String x:Key="Expert.Capabilities">Faehigkeiten</sys:String>
+    <sys:String x:Key="Expert.Engines">Engines</sys:String>
+    <sys:String x:Key="Expert.Providers">Anbieter</sys:String>
+    <sys:String x:Key="Expert.PipelineStages">Pipeline-Stufen</sys:String>
+    <sys:String x:Key="Expert.Add">Hinzufuegen</sys:String>
+    <sys:String x:Key="Expert.Remove">Entfernen</sys:String>
+    <sys:String x:Key="Expert.DefaultPipeline">Standard-Pipeline</sys:String>
+    <sys:String x:Key="Expert.BlockNetwork">Netzwerk blockieren</sys:String>
+    <sys:String x:Key="Expert.DotNetIL">.NET IL</sys:String>
+    <sys:String x:Key="Expert.SnapshotFuzz">Snapshot-Fuzzing</sys:String>
+    <sys:String x:Key="Expert.TTD">TTD</sys:String>
+    <sys:String x:Key="Expert.Emulation">Emulation</sys:String>
+    <sys:String x:Key="Expert.Provider">Anbieter:</sys:String>
+    <sys:String x:Key="Expert.RunPipeline">Pipeline ausfuehren</sys:String>
+    <sys:String x:Key="Expert.LiveEvents">Ereignisse / Protokoll</sys:String>
+
+    <!-- DataGrid Headers -->
+    <sys:String x:Key="Grid.Engine">Engine</sys:String>
+    <sys:String x:Key="Grid.Ring">Ring</sys:String>
+    <sys:String x:Key="Grid.Available">OK</sys:String>
+    <sys:String x:Key="Grid.Provider">Anbieter</sys:String>
+    <sys:String x:Key="Grid.Op">Op</sys:String>
+    <sys:String x:Key="Grid.Params">Parameter (k=v;k=v)</sys:String>
+
+    <!-- Status -->
+    <sys:String x:Key="Status.Working">Arbeitet...</sys:String>
+    <sys:String x:Key="Status.HostUnavailable">Host nicht verfuegbar</sys:String>
+    <sys:String x:Key="Status.RefreshFailed">Aktualisierung fehlgeschlagen</sys:String>
+
+    <!-- Timeline -->
+    <sys:String x:Key="Timeline.Title">Analyse-Zeitachse</sys:String>
+    <sys:String x:Key="Timeline.NoEvents">Noch keine Ereignisse</sys:String>
+
+    <!-- Node Graph -->
+    <sys:String x:Key="NodeGraph.Title">Pipeline-Knotengraph</sys:String>
+    <sys:String x:Key="NodeGraph.AddNode">Knoten hinzufuegen</sys:String>
+    <sys:String x:Key="NodeGraph.RemoveNode">Knoten entfernen</sys:String>
+    <sys:String x:Key="NodeGraph.Connect">Verbinden</sys:String>
+    <sys:String x:Key="NodeGraph.AutoLayout">Auto-Layout</sys:String>
+
+    <!-- Hardening / Security -->
+    <sys:String x:Key="Security.RunAudit">Sicherheitsaudit starten</sys:String>
+    <sys:String x:Key="Security.AntiDetect">Anti-Detect-Pruefung</sys:String>
+    <sys:String x:Key="Security.Passed">Bestanden</sys:String>
+    <sys:String x:Key="Security.Failed">Fehlgeschlagen</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings.Language">Sprache</sys:String>
+    <sys:String x:Key="Settings.Theme">Thema</sys:String>
+    <sys:String x:Key="Settings.ThemeDark">Dunkel</sys:String>
+    <sys:String x:Key="Settings.ThemeLight">Hell</sys:String>
+
+    <!-- Privacy Warning -->
+    <sys:String x:Key="Privacy.CloudWarning">Ihre Probe wird an einen externen Dienst gesendet. Die Datei kann gespeichert und veroeffentlicht werden. Fortfahren?</sys:String>
+    <sys:String x:Key="Privacy.CloudTitle">Datenschutzwarnung</sys:String>
+</ResourceDictionary>

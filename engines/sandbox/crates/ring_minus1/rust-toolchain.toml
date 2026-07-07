@@ -1,0 +1,6 @@
+[toolchain]
+# The VMM needs nightly for inline `asm!` intrinsics on a bare-metal target and
+# (for the custom target-spec build) `-Z build-std`.
+channel = "nightly"
+components = ["rust-src"]
+targets = ["x86_64-unknown-none"]

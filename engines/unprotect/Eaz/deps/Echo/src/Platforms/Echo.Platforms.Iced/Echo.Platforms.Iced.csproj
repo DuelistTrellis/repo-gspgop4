@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Title>Echo.Platforms.Iced</Title>
+        <Description>x86 back-end powered by Iced for the Echo program analysis toolsuite.</Description>
+        <PackageTags>x86 program code analysis control-flow-graph</PackageTags>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+      <DocumentationFile>bin\Debug\Echo.Platforms.Iced.xml</DocumentationFile>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+      <DocumentationFile>bin\Release\Echo.Platforms.Iced.xml</DocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Iced" Version="1.21.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Core\Echo.ControlFlow\Echo.ControlFlow.csproj" />
+      <ProjectReference Include="..\..\Core\Echo.DataFlow\Echo.DataFlow.csproj" />
+      <ProjectReference Include="..\..\Core\Echo\Echo.csproj" />
+    </ItemGroup>
+
+</Project>

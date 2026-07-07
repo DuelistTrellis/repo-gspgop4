@@ -1,0 +1,13 @@
+[package]
+name = "emu_core"
+description = "Emulation engine (Phase 9): CPU emulation (Unicorn-style) and managed IL micro-emulator for fragment execution without real hardware. Runs as a separate process worker for GPL isolation (B3)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../../../../platform/crates/meru_abi" }
+meru_core = { path = "../../../../platform/crates/meru_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,23 @@
+[package]
+name = "meru_hardening"
+description = "Phase 11: cross-cutting hardening, smoke tests, anti-detect validation, and security audit utilities for the MeruDevTools platform."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../meru_abi" }
+meru_core = { path = "../meru_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+sandbox_core = { path = "../../../engines/sandbox/crates/sandbox_core" }
+agent_core = { path = "../../../engines/agent/crates/agent_core" }
+analysis_core = { path = "../../../engines/analysis/crates/analysis_core" }
+hypervisor = { path = "../../../engines/sandbox/crates/hypervisor" }
+snapshot_fuzz = { path = "../../../engines/sandbox/crates/snapshot_fuzz" }
+emu_core = { path = "../../../engines/emu/crates/emu_core" }
+cloud_providers = { path = "../../../engines/sandbox/crates/cloud_providers" }
+
+[dev-dependencies]

@@ -1,0 +1,78 @@
+opcode	handler	deltaCount	effect	note
+0	631E1875	1	push-const(top=201326691)	after[top..]=201326691,333
+1	4C316D3B		reads-operand/throws	ArgumentException
+2	55FF53D9		reads-operand/throws	InvalidOperationException
+3	58F5771C	-1	pop	after[top..]=-111,111
+4	13EA56BD	-1	pop	after[top..]=0,111
+5	6C86023A		reads-operand/throws	ArgumentOutOfRangeException
+6	7DA3035B	-1	pop	after[top..]=222,111
+7	1AEF6391	1	push-const(top=0)	after[top..]=0,333
+8	7CD3182F	-1	pop	after[top..]=0,111
+9	2EE82332		reads-operand/throws	ArgumentOutOfRangeException
+10	15CE0C85		reads-operand/throws	ArgumentOutOfRangeException
+11	5DC108FE		reads-operand/throws	ArgumentOutOfRangeException
+12	42133E38		reads-operand/throws	ArgumentOutOfRangeException
+13	081B0DA6		reads-operand/throws	ArgumentOutOfRangeException
+14	5D1225AC		reads-operand/throws	ArgumentOutOfRangeException
+15	7ABA4021	-1	pop	after[top..]=73926,111
+16	1D296931	-1	pop	after[top..]=403,111
+17	747C4FCA		reads-operand/throws	ArgumentOutOfRangeException
+18	5F733518		reads-operand/throws	ArgumentOutOfRangeException
+19	34391492	-1	pop	after[top..]=222,111
+20	68B709A5		reads-operand/throws	ArgumentOutOfRangeException
+21	302837DA	-1	pop	after[top..]=222,111
+22	4F6164A9	-1	pop	after[top..]=0,111
+23	05E21279		reads-operand/throws	ArgumentOutOfRangeException
+24	582844F0		reads-operand/throws	ArgumentOutOfRangeException
+25	3AF52AF2		reads-operand/throws	ArgumentOutOfRangeException
+26	3E37749C	-1	pop	after[top..]=0,111
+27	753901BC		reads-operand/throws	InvalidOperationException
+28	61E70373	-1	pop	after[top..]=-111,111
+29	6DBE7901		reads-operand/throws	ArgumentOutOfRangeException
+30	37181F3C	-2	consumed2	after[top..]=-1,
+31	40FB474C		reads-operand/throws	ArgumentOutOfRangeException
+32	359C446D		reads-operand/throws	ArgumentOutOfRangeException
+33	6ECC2134	0	nop/inplace	after[top..]=,222
+34	68B502CB	-1	pop	after[top..]=73926,111
+35	32FE31A3		reads-operand/throws	InvalidOperationException
+36	23F5722E		reads-operand/throws	OverflowException
+37	16404FBE	0	nop/inplace	after[top..]=-333,222
+38	37FB47AD	-1	pop	after[top..]=479,111
+39	458777BD		reads-operand/throws	ArgumentException
+40	4F42020E	-2	consumed2	after[top..]=-1,
+41	0E026395		reads-operand/throws	ArgumentOutOfRangeException
+42	559055E7		reads-operand/throws	ArgumentException
+43	4C714851	-1	pop	after[top..]=555,111
+44	2CAA7E2D		reads-operand/throws	ArgumentOutOfRangeException
+45	61C14933	-1	pop	after[top..]=222,111
+46	68F95E06	1	push-const(top=0)	after[top..]=0,333
+47	18CE7F5D	-3	consumed3	after[top..]=,
+48	0D5D2EC1		reads-operand/throws	ArgumentOutOfRangeException
+49	70C53920		reads-operand/throws	InvalidOperationException
+50	7D9148D8		reads-operand/throws	ArgumentOutOfRangeException
+51	30DC3867	1	dup	after[top..]=333,333
+52	0F7B7C03	0	nop/inplace	after[top..]=0,222
+53	177033EE		reads-operand/throws	ArgumentOutOfRangeException
+54	552A7503		reads-operand/throws	ArgumentOutOfRangeException
+55	35B77A4C	1	push-const(top=0)	after[top..]=0,333
+56	62494ABA		reads-operand/throws	ArgumentOutOfRangeException
+57	01503AC5		reads-operand/throws	ArgumentOutOfRangeException
+58	09A429EF		reads-operand/throws	ArgumentOutOfRangeException
+59	48DD6E73		reads-operand/throws	ArgumentOutOfRangeException
+60	019C0DC2		reads-operand/throws	ArgumentOutOfRangeException
+61	63EF482C	-1	pop	after[top..]=76,111
+62	742B261D		reads-operand/throws	ArgumentException
+63	59912189		reads-operand/throws	ArgumentOutOfRangeException
+64	628055B9	-1	pop	after[top..]=555,111
+65	13BF61E3		reads-operand/throws	ArgumentOutOfRangeException
+66	6E1D1A2E	0	nop/inplace	after[top..]=333,222
+67	510F6140	0	nop/inplace	after[top..]=-334,222
+68	3E825D26	-1	pop	after[top..]=73926,111
+69	4949623B	-1	pop	after[top..]=222,111
+70	2B187749		reads-operand/throws	ArgumentException
+71	62D64C81		reads-operand/throws	InvalidOperationException
+72	01092C8B	-1	pop	after[top..]=555,111
+73	349A00FD		reads-operand/throws	NullReferenceException
+74	0A803D1F	0	nop/inplace	after[top..]=333,222
+75	33825726	-1	pop	after[top..]=1818624,111
+76	0B51697E	1	push-const(top=8200)	after[top..]=8200,333

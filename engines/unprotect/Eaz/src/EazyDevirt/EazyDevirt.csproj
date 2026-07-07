@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <!-- Renamed by scope: static devirtualizer for the Eazfuscator.NET VM. -->
+        <AssemblyName>EazfuscatorVmDevirtualizer</AssemblyName>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <RollForward>Major</RollForward>
+        <!-- Isolated output: EazyDevirt + Echo pull AsmResolver 6.0-beta, which must not
+             share a directory with de4vmp's AsmResolver 5.4 in the shared bin. -->
+        <OutputPath>..\..\..\..\..\bin\$(Configuration)\eaz\</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="AsmResolver.DotNet" Version="6.0.0-beta.4" />
+      <PackageReference Include="BouncyCastle.Cryptography" Version="2.5.1" />
+      <PackageReference Include="System.CommandLine" Version="2.0.0-beta4.22272.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\deps\Echo\src\Platforms\Echo.Platforms.AsmResolver\Echo.Platforms.AsmResolver.csproj" />
+    </ItemGroup>
+    
+</Project>

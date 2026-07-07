@@ -1,0 +1,8 @@
+[package]
+name = "ring_minus2"
+version = "0.1.0"
+edition = "2021"
+description = "Ring -2 (SMM) interface for MeruDevTools — DXE driver stub + SMI handler communication"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

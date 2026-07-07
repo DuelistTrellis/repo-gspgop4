@@ -1,0 +1,19 @@
+[package]
+name = "meru_bundler"
+description = "Custom single-executable bundler for MeruDevTools: appends a self-describing payload archive to a launcher stub so the whole toolchain ships as one .exe that self-extracts and launches on first run."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "meru_bundler"
+path = "src/lib.rs"
+
+[[bin]]
+name = "meru-pack"
+path = "src/bin/meru_pack.rs"
+
+[[bin]]
+name = "meru-launcher"
+path = "src/bin/meru_launcher.rs"

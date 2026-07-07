@@ -1,0 +1,22 @@
+# Default the crate to the bare-metal target so a plain `cargo build` compiles the
+# VMM (rather than trying to build for the host, which is impossible for no_std VT-x
+# code). For the custom target-spec instead, build with:
+#
+#   cargo +nightly build --release \
+#     --target x86_64-meru_vmm.json \
+#     -Z build-std=core,compiler_builtins \
+#     -Z build-std-features=compiler-builtins-mem \
+#     -Z json-target-spec
+#
+# (`-Z json-target-spec` is required by current nightly to accept a `.json`
+#  target-spec; the spec itself uses numeric width fields + `rustc-abi:
+#  softfloat`, matching the updated rustc target-spec schema.)
+#
+# The precompiled `x86_64-unknown-none` std component (rustup target add) needs no
+# build-std, so it is the fast path for CI / compile-checks.
+[build]
+target = "x86_64-unknown-none"
+
+[unstable]
+# Only consulted when building with a JSON target-spec; harmless otherwise.
+build-std-features = ["compiler-builtins-mem"]

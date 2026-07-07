@@ -1,0 +1,44 @@
+<Solution>
+  <Folder Name="/engines/unprotect/">
+    <Project Path="engines/unprotect/Bake/bake.csproj" />
+    <Project Path="engines/unprotect/Core/Core.csproj" />
+    <Project Path="engines/unprotect/Csstruct/csstruct.csproj" />
+    <Project Path="engines/unprotect/De4dot/De4dot.csproj" />
+    <Project Path="engines/unprotect/De4dot.AssemblyData/De4dot.AssemblyData.csproj" />
+    <Project Path="engines/unprotect/De4dot.Blocks/De4dot.Blocks.csproj" />
+    <Project Path="engines/unprotect/De4dot.Mdecrypt/De4dot.Mdecrypt.csproj" />
+    <Project Path="engines/unprotect/Eaz/src/EazyDevirt/EazyDevirt.csproj" />
+    <Project Path="engines/unprotect/Eaz/deps/Echo/src/Core/Echo/Echo.csproj" />
+    <Project Path="engines/unprotect/Eaz/deps/Echo/src/Core/Echo.Ast/Echo.Ast.csproj" />
+    <Project Path="engines/unprotect/Eaz/deps/Echo/src/Core/Echo.ControlFlow/Echo.ControlFlow.csproj" />
+    <Project Path="engines/unprotect/Eaz/deps/Echo/src/Core/Echo.DataFlow/Echo.DataFlow.csproj" />
+    <Project Path="engines/unprotect/Eaz/deps/Echo/src/Platforms/Echo.Platforms.AsmResolver/Echo.Platforms.AsmResolver.csproj" />
+    <Project Path="engines/unprotect/VMAttack/src/VMAttack/VMAttack.csproj" />
+    <Project Path="engines/unprotect/VMAttack/src/VMAttack.Core/VMAttack.Core.csproj" />
+    <Project Path="engines/unprotect/VMAttack/src/VMAttack.Pipeline/VMAttack.Pipeline.csproj" />
+    <Project Path="engines/unprotect/Venturi/Venturi77CallHijacker/Venturi77CallHijacker.csproj" />
+    <Project Path="engines/unprotect/Venturi/Venturi77Hijacker/Venturi77Hijacker.csproj" />
+    <Project Path="engines/unprotect/Jit/jithook.csproj" />
+    <Project Path="engines/unprotect/NecroBitStudio/NecroBitStudio.csproj" />
+    <Project Path="engines/unprotect/Vm/Vm.csproj" />
+    <Project Path="engines/unprotect/Vmanalyzer/vmanalyzer.csproj" />
+    <Project Path="engines/unprotect/Vmtrace/vmtrace.csproj" />
+    <Project Path="engines/unprotect/costura-extract/costura-extract.csproj" />
+  </Folder>
+  <Folder Name="/engines/analysis/">
+    <Project Path="engines/analysis/die/die-scan.csproj" />
+  </Folder>
+  <Folder Name="/apps/">
+    <Project Path="apps/gui/Gui.csproj" />
+    <Project Path="apps/cli/Cli.csproj" />
+    <Project Path="apps/cli-x64/Cli-x64.csproj" />
+    <Project Path="apps/gui-wpf/MeruDevTools.Gui.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/dotnet/">
+    <Project Path="dotnet/DotNetAgent/nrs-agent.csproj" />
+    <Project Path="dotnet/IlDumper/IlDumper.csproj" />
+    <Project Path="dotnet/IlDumper.Tests/IlDumper.Tests.csproj" />
+    <Project Path="dotnet/Sandbox/MeruHost.csproj" />
+    <Project Path="dotnet/Sandbox.Tests/MeruHost.Tests.csproj" />
+  </Folder>
+</Solution>

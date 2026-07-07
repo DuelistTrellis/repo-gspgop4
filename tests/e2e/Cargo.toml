@@ -1,0 +1,17 @@
+[package]
+name = "meru_e2e"
+description = "End-to-end pipeline integration tests: drive meru_core with the real analysis + emulation engines registered against fixture samples."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+meru_abi = { path = "../../platform/crates/meru_abi" }
+meru_core = { path = "../../platform/crates/meru_core" }
+analysis_core = { path = "../../engines/analysis/crates/analysis_core" }
+emu_core = { path = "../../engines/emu/crates/emu_core" }
+
+[dev-dependencies]
+serde_json = { workspace = true }

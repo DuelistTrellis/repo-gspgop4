@@ -1,0 +1,15 @@
+[package]
+name = "analysis_core"
+description = "Ring-3 analytics engine (Phase 4): YARA-X scanning + a Sigma-style behaviour matcher + ATT&CK technique mapping, folded into one verdict/score report."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+meru_abi = { path = "../../../../platform/crates/meru_abi" }
+meru_core = { path = "../../../../platform/crates/meru_core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = "0.9"
+yara-x = "1.19"

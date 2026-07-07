@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>DieScan</AssemblyName>
+    <RootNamespace>DieScan</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- die.dll is x64-only, so the helper that P/Invokes it must run as x64.
+         It is launched as a separate process by the (x86) GUI / net10 CLI. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- Isolated output: ships the native DIE engine (die.dll + Qt deps) and signature db. -->
+    <OutputPath>..\..\..\bin\$(Configuration)\die\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Native DIE engine, its Qt/VC runtime deps and the signature db, copied next to the
+         helper exe (db/ subtree preserved). The db is what the Update Database button refreshes. -->
+    <None Include="native\**\*" Exclude="native\include\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </None>
+  </ItemGroup>
+
+</Project>

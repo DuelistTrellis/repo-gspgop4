@@ -1,0 +1,30 @@
+{
+  "vmprotect_3_vm_enter": {
+    "bytes": "9C50515253545556579C",
+    "mask": "FFFFFFFFFFFFFFFFFFFF",
+    "type": "VMPROTECT_3",
+    "description": "VMP3 context save prologue (pushfd + pushad-style spill)",
+    "confidence": 0.8
+  },
+  "vmprotect_3_pushjmp": {
+    "bytes": "68????????E9",
+    "mask": "FF00000000FF",
+    "type": "VMPROTECT_3",
+    "description": "VMP3 push imm32; jmp dispatcher",
+    "confidence": 0.82
+  },
+  "vmprotect_2_handler_table": {
+    "bytes": "FF248D",
+    "mask": "FFFFFF",
+    "type": "VMPROTECT_2",
+    "description": "VMP2 jmp [rcx*4+table] handler dispatch",
+    "confidence": 0.78
+  },
+  "vmprotect_rdtsc_timing": {
+    "bytes": "0F31",
+    "mask": "FFFF",
+    "type": "VMPROTECT_3",
+    "description": "rdtsc timing guard commonly used by VMP anti-debug",
+    "confidence": 0.4
+  }
+}

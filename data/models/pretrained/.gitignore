@@ -1,0 +1,4 @@
+# Pretrained models are regenerated locally, not committed
+*.pkl
+*.pt
+*.onnx
